@@ -11,6 +11,7 @@ Skaner ko'rsatgan OBD-II nosozlik kodini mijozga o'zbek tilida tushuntiradi: nim
 | `requirements.txt` | kerakli kutubxona |
 | `Procfile` | serverda ishga tushirish buyrug'i |
 | `KORSATMA.md` | to'liq qo'llanma |
+| `flask_app.py`, `SERVER.md` | serverda (webhook) ishlatish va joylash qo'llanmasi |
 
 ## Ishga tushirish
 ```
