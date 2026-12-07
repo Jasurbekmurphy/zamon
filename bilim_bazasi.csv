@@ -1,0 +1,28 @@
+kod;tavsif;sabab;xavf;tavsiya;narx_min;narx_max
+P0300;Bir nechta silindrda o'z-o'zidan o't olish uzilishi;o't oldirish shamlari, katushka, forsunkalar, yonilg'i bosimi past, havo so'rilishi;yuqori;Uzoq yo'lga chiqmang. Shamlar va katushkalarni tekshirtiring;80000;400000
+P0301;1-silindrda o't olish uzilishi;1-silindr shami, katushkasi yoki forsunkasi;o'rtacha;1–2 kun ichida sham va katushkani tekshirtiring;80000;150000
+P0302;2-silindrda o't olish uzilishi;2-silindr shami, katushkasi yoki forsunkasi;o'rtacha;1–2 kun ichida sham va katushkani tekshirtiring;80000;150000
+P0303;3-silindrda o't olish uzilishi;3-silindr shami, katushkasi yoki forsunkasi;o'rtacha;1–2 kun ichida sham va katushkani tekshirtiring;80000;150000
+P0304;4-silindrda o't olish uzilishi;4-silindr shami, katushkasi yoki forsunkasi;o'rtacha;1–2 kun ichida sham va katushkani tekshirtiring;80000;150000
+P0171;Yonilg'i aralashmasi juda suyuq (1-qator);havo so'rilishi (vakuum shlang), havo filtri, MAF datchigi, yonilg'i bosimi;past;Havo filtri va vakuum shlanglarini tekshirtiring;30000;200000
+P0172;Yonilg'i aralashmasi juda quyuq (1-qator);forsunka oqishi, havo filtri iflos, kislorod datchigi;o'rtacha;Yonilg'i sarfi oshadi, forsunkalarni tekshirtiring;50000;250000
+P0420;Katalizator samaradorligi past (1-qator);katalizator eskirgan, kislorod datchigi nosoz;past;Shoshilinch emas, keyingi texnik xizmatda tekshirtiring;100000;1500000
+P0130;Kislorod datchigi (1-qator, 1-datchik) zanjiri nosoz;datchik yoki uning simlari;past;Datchik va ulagichni tekshirtiring;80000;350000
+P0135;Kislorod datchigi isitkichi nosoz (1-qator, 1-datchik);datchik isitkichi, saqlagich yoki sim;past;Datchikni tekshirtiring, yonilg'i sarfi oshishi mumkin;80000;350000
+P0101;Havo sarfi datchigi (MAF) ko'rsatkichi noto'g'ri;MAF iflos yoki nosoz, havo so'rilishi;o'rtacha;MAF datchigini tozalatib, tekshirtiring;50000;400000
+P0102;Havo sarfi datchigi (MAF) signali past;MAF nosoz, ulagich yoki sim uzilgan;o'rtacha;Datchik va simlarni tekshirtiring;50000;400000
+P0115;Sovutish suyuqligi harorat datchigi zanjiri nosoz;datchik yoki sim;o'rtacha;Harorat ko'rsatkichini kuzating, datchikni tekshirtiring;40000;150000
+P0117;Sovutish suyuqligi harorat datchigi signali past;datchik yoki sim qisqa tutashuvi;o'rtacha;Datchikni tekshirtiring;40000;150000
+P0118;Sovutish suyuqligi harorat datchigi signali yuqori;datchik yoki sim uzilgan;o'rtacha;Datchikni tekshirtiring, ventilyator ishlashini kuzating;40000;150000
+P0113;So'rilayotgan havo harorati datchigi signali yuqori;datchik yoki sim uzilgan;past;Datchik va ulagichni tekshirtiring;30000;120000
+P0122;Drossel holati datchigi signali past;datchik nosoz yoki sim;o'rtacha;Datchikni tekshirtiring, tortish kuchi kamayishi mumkin;50000;250000
+P0123;Drossel holati datchigi signali yuqori;datchik nosoz yoki sim;o'rtacha;Datchikni tekshirtiring;50000;250000
+P0325;Detonatsiya datchigi zanjiri nosoz;datchik, sim yoki ulagich;o'rtacha;Datchikni tekshirtiring, sifatli yonilg'i quying;60000;200000
+P0335;Tirsakli val holati datchigi zanjiri nosoz;datchik, sim, shkiv;yuqori;Dvigatel to'satdan o'chishi mumkin. Tezda tekshirtiring;80000;250000
+P0340;Taqsimlash vali holati datchigi zanjiri nosoz;datchik yoki sim;yuqori;Dvigatel o't olmasligi mumkin. Tezda tekshirtiring;80000;250000
+P0401;EGR tizimida gaz oqimi yetarli emas;EGR klapani yoki kanallar kuyindi bilan to'lgan;past;EGR klapanini tozalatib, tekshirtiring;100000;400000
+P0442;Yonilg'i bug'lari tizimida kichik oqish;bak qopqog'i, shlanglar;past;Bak qopqog'ini tekshiring, keyin shlanglarni;20000;150000
+P0455;Yonilg'i bug'lari tizimida katta oqish;bak qopqog'i yo'q yoki shikastlangan, shlang uzilgan;past;Bak qopqog'ini tekshiring;20000;150000
+P0500;Tezlik datchigi nosoz;datchik yoki sim;o'rtacha;Spidometr ishlashini tekshiring, datchikni almashtiring;60000;200000
+P0505;Salt yurish tezligini boshqarish tizimi nosoz;salt yurish regulyatori iflos yoki nosoz, havo so'rilishi;o'rtacha;Drossel va regulyatorni tozalatib, tekshirtiring;50000;250000
+P0562;Bort tarmog'i kuchlanishi past;akkumulyator, generator, kontaktlar;o'rtacha;Akkumulyator va generatorni tekshirtiring;30000;800000

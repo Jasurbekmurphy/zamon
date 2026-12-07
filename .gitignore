@@ -1,0 +1,7 @@
+token.txt
+.env
+navbat.csv
+mijozlar.csv
+hisobotlar.csv
+__pycache__/
+*.pyc
