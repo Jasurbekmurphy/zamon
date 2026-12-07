@@ -53,7 +53,9 @@ nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--navy);fo
 <div class="wrap">
 <!-- BOSH -->
 <section class="tab on" id="t-bosh">
-  <div class="card car"><div><div class="mut">Mening mashinam</div><b id="carModel" style="font-size:16px">—</b></div><div class="plate" id="carPlate">—</div></div>
+  <div class="card car" onclick="carEdit(true)" style="cursor:pointer"><div><div class="mut">Mening mashinam</div><b id="carModel" style="font-size:16px">—</b></div><div class="plate" id="carPlate" style="display:none"></div><span id="carAdd" class="chip">+ Qo'shish</span></div>
+  <div class="card" id="carForm" style="display:none"><h3>🚗 Mashinangiz</h3><div class="grid2"><input id="pModel" placeholder="Model: Cobalt"><input id="pPlate" placeholder="Raqam: 60 A 123 BC"></div>
+    <input id="pTel" placeholder="Telefon: +998 90 123 45 67" style="margin-top:8px"><button class="btn" onclick="carSave()">Saqlash</button></div>
   <div class="card" id="moyCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🛢 Moy almashtirish</h3><span class="mut" id="moyKun"></span></div>
     <div class="bar"><i id="moyBar" style="width:0"></i></div><div class="mut" id="moySana">Eslatma belgilanmagan</div></div>
   <div class="grid2">
@@ -151,7 +153,10 @@ const dleft = s => Math.ceil((new Date(s) - new Date(new Date().toISOString().sl
 async function yukla() {
   const d = await api('/api/men'); const m = d.mijoz || {};
   $('hello').textContent = 'Salom, ' + (m.ism || (TG && TG.initDataUnsafe.user && TG.initDataUnsafe.user.first_name) || 'mehmon') + '!';
-  $('carModel').textContent = m.model || 'Mashinani kiriting'; $('carPlate').textContent = m.mashina || '—';
+  $('carModel').textContent = m.model || 'Mashinani kiriting';
+  $('carPlate').textContent = m.mashina || ''; $('carPlate').style.display = m.mashina ? 'block' : 'none'; $('carAdd').style.display = (m.model || m.mashina) ? 'none' : 'inline-block';
+  $('pModel').value = m.model || ''; $('pPlate').value = m.mashina || ''; $('pTel').value = m.telefon || '';
+  if (!moyBor(d)) $('moySana').textContent = "Moy almashtirilgach, usta keyingi sanani belgilaydi — eslatma Telegramga keladi";
   $('fModel').value = m.model || ''; $('fPlate').value = m.mashina || ''; $('fTel').value = m.telefon || '';
   const moy = (d.eslatmalar || []).find(e => e.tur === 'moy');
   if (moy) { const k = dleft(moy.sana), p = Math.max(5, Math.min(100, 100 - k / 90 * 100)); $('moyKun').textContent = k + ' kun qoldi'; $('moyBar').style.width = p + '%'; $('moySana').textContent = 'Keyingi almashtirish: ' + fdate(moy.sana) + ' · eslatma Telegramga keladi'; }
@@ -161,6 +166,9 @@ async function yukla() {
   $('hisList').innerHTML = (d.hisobotlar || []).length ? d.hisobotlar.map(h => `<div class="li"><div><b>${h.kodlar}</b><div class="mut">${h.yaratildi} · ${h.usta || ''}</div></div></div>`).join('') : "Yo'q";
   if (d.admin) $('navAdmin').style.display = 'flex';
 }
+function moyBor(d) { return (d.eslatmalar || []).some(e => e.tur === 'moy'); }
+function carEdit(on) { $('carForm').style.display = on ? 'block' : 'none'; if (on) $('pModel').focus(); }
+async function carSave() { try { await api('/api/profil', {model:$('pModel').value, mashina:$('pPlate').value, telefon:$('pTel').value}); carEdit(false); toast('✅ Saqlandi'); yukla(); } catch (e) { toast('❗ ' + e.message); } }
 function kodQ(k) { $('kodIn').value = k; tekshir(); }
 async function tekshir() {
   const kk = $('kodIn').value.toUpperCase().replace(/,/g,' ').split(/\s+/).filter(Boolean); if (!kk.length) return;
