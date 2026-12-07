@@ -110,7 +110,7 @@ curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyDescription" --data-urlenco
 
 Xizmatlar: kompyuter diagnostikasi, 3D razval, balans, elektromobil diagnostikasi, avtomoyka.
 📍 Shovruq MFY, Chamanzor ko'chasi, 70-uy." ; echo
-curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[{"command":"start","description":"Boshlash"},{"command":"savollar","description":"Ko‘p beriladigan savollar"},{"command":"yordam","description":"Yordam va manzil"},{"command":"id","description":"Telegram ID ni bilish"}]}' ; echo
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[{"command":"start","description":"Boshlash"},{"command":"savollar","description":"Ko‘p beriladigan savollar"},{"command":"id","description":"Telegram ID ni bilish"}]}' ; echo
 if [ -n "$ADMIN_IDS" ]; then for A in ${ADMIN_IDS//,/ }; do
 curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d "{\"scope\":{\"type\":\"chat\",\"chat_id\":$A},\"commands\":[{\"command\":\"bugun\",\"description\":\"Bugungi navbatlar\"},{\"command\":\"hisobot\",\"description\":\"Mijozga hisobot: tel P0301\"},{\"command\":\"keyingi\",\"description\":\"Keyingi kelish: tel sana izoh\"},{\"command\":\"moy\",\"description\":\"Moy eslatmasi: tel kun\"},{\"command\":\"yordam\",\"description\":\"Yordam\"}]}" >/dev/null
 done; fi

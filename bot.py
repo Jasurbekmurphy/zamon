@@ -60,10 +60,17 @@ def ilova_tugmasi():
         m.add(types.InlineKeyboardButton("📱 Ilovani ochish", web_app=types.WebAppInfo(WEBAPP_URL)))
     return m
 
-def menyu():
-    m = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    m.add(types.KeyboardButton("📞 Raqamni yuborish", request_contact=True), "ℹ️ Yordam")
-    return m
+def menyu(chat_id=None):
+    """Raqam hali yo'q bo'lsa — raqam tugmasi; bor bo'lsa — klaviatura olib tashlanadi."""
+    m = db.mijoz(chat_id) if chat_id else None
+    if m and m.get("telefon"):
+        return ilova_tugmasi() if WEBAPP_URL else types.ReplyKeyboardRemove()
+    k = types.ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=True)
+    k.add(types.KeyboardButton("📞 Raqamni yuborish", request_contact=True))
+    return k
+
+def tugma(chat_id):
+    return ilova_tugmasi() if WEBAPP_URL else types.ReplyKeyboardRemove()
 
 def admin(msg):
     return msg.from_user.id in ADMINS
@@ -73,18 +80,26 @@ def start(msg):
     db.mijoz_saqla(msg.chat.id, ism=msg.from_user.first_name)
     bot.send_message(msg.chat.id,
         "Assalomu alaykum! «Zamon Avtoservis» botiga xush kelibsiz.\n\n"
-        "🔎 Skaner ko'rsatgan kodni yuboring (masalan: P0301) — nima buzilgani, xavfi va narxini aytamiz.\n"
+        "📟 Tablodagi raqamni (masalan: 79) yoki skaner kodini (P0301) yuboring — nima buzilgani, xavfi va nima qilish kerakligini aytamiz.\n"
+        "✍️ Yoki muammoni o'z so'zingiz bilan yozing — ustaga boradi, javob shu yerga keladi.\n"
         "📱 Ilovada: navbatga yozilish, narx kalkulyatori, eslatmalar va diagnostika tarixi.\n"
-        "📞 Raqamingizni yuboring — usta hisobotni sizga to'g'ridan-to'g'ri yuboradi.", reply_markup=menyu())
+        + ("" if (db.mijoz(msg.chat.id) or {}).get("telefon") else "\n📞 Pastdagi tugma orqali raqamingizni yuboring — usta hisobot va eslatmalarni sizga yuboradi."),
+        reply_markup=types.ReplyKeyboardRemove() if (db.mijoz(msg.chat.id) or {}).get("telefon") else menyu(msg.chat.id))
     if WEBAPP_URL:
         bot.send_message(msg.chat.id, "Ilovani ochish uchun tugmani bosing:", reply_markup=ilova_tugmasi())
+
+@bot.message_handler(func=lambda m: m.text == "ℹ️ Yordam")
+def eski_tugma(msg):
+    # eski klaviaturani olib tashlash
+    bot.send_message(msg.chat.id, "Menyu yangilandi. Tablodagi raqamni, skaner kodini yoki savolingizni yozing.", reply_markup=types.ReplyKeyboardRemove())
+    if WEBAPP_URL:
+        bot.send_message(msg.chat.id, "Ilova:", reply_markup=ilova_tugmasi())
 
 @bot.message_handler(commands=["id"])
 def myid(msg):
     bot.send_message(msg.chat.id, f"Sizning Telegram ID: {msg.from_user.id}")
 
 @bot.message_handler(commands=["yordam"])
-@bot.message_handler(func=lambda m: m.text == "ℹ️ Yordam")
 def yordam(msg):
     t = (f"Bazada {len(BASE)} ta kod bor. Kodni yuboring: P0420\n"
          "Manzil: Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy.")
@@ -94,12 +109,14 @@ def yordam(msg):
               "/keyingi <telefon> <2027-03-15> [izoh] — keyingi tashrif\n"
               "/moy <telefon> [kun, standart 90] — moy eslatmasi\n"
               "/bugun — bugungi navbatlar")
-    bot.send_message(msg.chat.id, t, reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    bot.send_message(msg.chat.id, t, reply_markup=menyu(msg.chat.id))
 
 @bot.message_handler(content_types=["contact"])
 def kontakt(msg):
     db.mijoz_saqla(msg.chat.id, ism=msg.contact.first_name, telefon=msg.contact.phone_number)
-    bot.send_message(msg.chat.id, "✅ Raqamingiz saqlandi. Endi usta hisobot va eslatmalarni sizga yubora oladi.", reply_markup=menyu())
+    bot.send_message(msg.chat.id, "✅ Raqamingiz saqlandi. Endi usta hisobot va eslatmalarni sizga yubora oladi.", reply_markup=types.ReplyKeyboardRemove())
+    if WEBAPP_URL:
+        bot.send_message(msg.chat.id, "Nosozlikni tekshirish, navbat va eslatmalar — ilovada:", reply_markup=ilova_tugmasi())
 
 SAVOLLAR = [
     ("Ish vaqti qanday?", "Servis: har kuni 9:00–18:00. Avtomoyka (o'zi-o'ziga xizmat): 24/7."),
@@ -116,7 +133,7 @@ SAVOLLAR = [
 
 @bot.message_handler(commands=["savollar"])
 def savollar(msg):
-    bot.send_message(msg.chat.id, "❓ Ko'p beriladigan savollar\n\n" + "\n\n".join(f"• {q}\n{a}" for q, a in SAVOLLAR), reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    bot.send_message(msg.chat.id, "❓ Ko'p beriladigan savollar\n\n" + "\n\n".join(f"• {q}\n{a}" for q, a in SAVOLLAR), reply_markup=menyu(msg.chat.id))
 
 @bot.message_handler(content_types=["photo"])
 def rasm(msg):
@@ -203,7 +220,7 @@ def admin_javob(msg):
     egasi = db.savol_egasi(msg.chat.id, msg.reply_to_message.message_id)
     if not egasi:
         return bot.send_message(msg.chat.id, "Bu xabar mijoz savoliga tegishli emas.")
-    bot.send_message(egasi, f"👨‍🔧 Usta javobi:\n{msg.text}", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    bot.send_message(egasi, f"👨‍🔧 Usta javobi:\n{msg.text}", reply_markup=menyu(egasi))
     bot.send_message(msg.chat.id, "✅ Javob mijozga yuborildi.")
 
 @bot.message_handler(func=lambda m: True)
@@ -212,15 +229,15 @@ def kodlar(msg):
     kk = re.findall(KOD_RE, t.upper())
     if kk:
         return bot.send_message(msg.chat.id, "\n\n".join(hisobot(k) for k in kk) + jami_narx(kk) +
-                         "\n\nAniq tashxis uchun diagnostikaga yoziling (ilovada «Navbat»).", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+                         "\n\nAniq tashxis uchun diagnostikaga yoziling (ilovada «Navbat»).", reply_markup=menyu(msg.chat.id))
     raqamlar = re.findall(r"\b\d{1,3}\b", t)
     if raqamlar and len(re.sub(r"[\d\s,;.]", "", t)) == 0:
         return bot.send_message(msg.chat.id, "\n\n".join(tablo(k) for k in raqamlar) +
-                         "\n\nℹ️ Bu raqamlar Chevrolet (Cobalt, Onix, Tracker, Spin) tablosida chiqadi.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+                         "\n\nℹ️ Bu raqamlar Chevrolet (Cobalt, Onix, Tracker, Spin) tablosida chiqadi.", reply_markup=menyu(msg.chat.id))
     if ustaga_savol(msg.chat.id, msg.from_user.first_name, t):
         bot.send_message(msg.chat.id, "📨 Savolingiz ustaga yuborildi, javob shu yerga keladi.\n\nMaslahat: tablodagi raqamni (masalan 79) yoki skaner kodini (P0301) yuborsangiz, darhol javob olasiz.")
     else:
-        bot.send_message(msg.chat.id, "Tablodagi raqamni (masalan 79) yoki skaner kodini (P0301) yuboring yoki ilovani oching.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+        bot.send_message(msg.chat.id, "Tablodagi raqamni (masalan 79) yoki skaner kodini (P0301) yuboring yoki ilovani oching.", reply_markup=menyu(msg.chat.id))
 
 def admin_xabar(matn):
     for a in ADMINS:
