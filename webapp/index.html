@@ -6,104 +6,140 @@
 <style>
 :root{--navy:#1F3864;--blue:#1F4E9A;--amber:#E89B00;--bg:#F3F6FB;--card:#fff;--ink:#14213D;--mut:#6B778C;--line:#E3E8F0;--g:#2E8B57;--y:#E0A100;--r:#D64545}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-body{background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:78px}
-header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px}
+body{background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:80px}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:16px 16px 34px;border-radius:0 0 22px 22px}
 header .t{display:flex;align-items:center;gap:10px}
 .logo{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-header h1{font-size:17px}header p{font-size:12.5px;opacity:.8}
-.wrap{padding:14px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.06)}
-.card h3{font-size:15px;margin-bottom:8px;color:var(--navy)}
-.car{display:flex;justify-content:space-between;align-items:center;margin-top:-28px;position:relative}
-.plate{border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px;letter-spacing:.5px;background:#fff}
+header h1{font-size:17px}header p{font-size:12.5px;opacity:.85}
+.wrap{padding:0 14px 14px;margin-top:-22px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.07)}
+.card h3{font-size:15px;margin-bottom:10px;color:var(--navy)}
 .mut{color:var(--mut);font-size:12.5px}
-.row{display:flex;gap:10px;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qa{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(20,33,61,.06);border:0;text-align:left;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(20,33,61,.07);border:0;text-align:left;cursor:pointer}
 .qa b{display:block;font-size:14px;color:var(--navy);margin-top:6px}.qa span{font-size:12px;color:var(--mut)}
-.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--amber);border-radius:6px}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+.bar{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin:7px 0 3px}.bar i{display:block;height:100%;border-radius:6px;background:var(--g)}
+.bar i.sariq{background:var(--y)}.bar i.qizil{background:var(--r)}
 input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
-input:focus{outline:none;border-color:var(--blue)}
+input:focus,select:focus{outline:none;border-color:var(--blue)}
 .btn{width:100%;padding:13px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn.am{background:var(--amber);color:var(--navy)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:5px 10px;border-radius:20px;background:#E8EEF8;color:var(--blue);font-size:12.5px;font-weight:600;border:0;cursor:pointer}
-.res{border-left:4px solid var(--g);padding:12px}.res.yuqori{border-color:var(--r)}.res.ortacha{border-color:var(--y)}
-.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;color:#fff;background:var(--g)}.badge.yuqori{background:var(--r)}.badge.ortacha{background:var(--y)}
+.btn.am{background:var(--amber);color:var(--navy)}.btn.ln{background:#E8EEF8;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:5px 11px;border-radius:20px;background:#E8EEF8;color:var(--blue);font-size:12.5px;font-weight:600;border:0;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+.res{border-left:4px solid var(--g)}.res.yuqori,.res.qizil{border-color:var(--r)}.res.ortacha,.res.sariq{border-color:var(--y)}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;color:#fff;background:var(--g)}.badge.yuqori,.badge.qizil{background:var(--r)}.badge.ortacha,.badge.sariq{background:var(--y)}.badge.nomalum{background:#B4BCC8}
 .kv{font-size:13px;margin-top:5px;line-height:1.4}.kv b{color:var(--navy)}
 .price{font-weight:800;color:var(--navy);font-size:15px;margin-top:6px}
 .sv{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.sv:last-child{border:0}
-.sv label{display:flex;gap:10px;align-items:center;font-size:14px}.sv input{width:20px;height:20px;accent-color:var(--navy)}
+.sv label{display:flex;gap:10px;align-items:center;font-size:14px}.sv input{width:20px;height:20px;accent-color:var(--navy);flex:none}
 .days{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.day{min-width:52px;padding:8px 0;text-align:center;border-radius:12px;background:#fff;border:1.5px solid var(--line);cursor:pointer}
 .day b{display:block;font-size:17px}.day span{font-size:11px;color:var(--mut)}.day.on{background:var(--navy);color:#fff;border-color:var(--navy)}.day.on span{color:#cfd8ea}
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tm{padding:9px 0;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
 .tm.on{background:var(--amber);border-color:var(--amber);color:var(--navy)}.tm.band{background:#EEF1F5;color:#B4BCC8;text-decoration:line-through;cursor:default}
 .total{display:flex;justify-content:space-between;align-items:center;background:#FFF3D6;border-radius:12px;padding:11px 13px;margin-top:10px;font-weight:700}
-.li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid var(--line);padding:6px 4px 10px}
-nav button{flex:1;border:0;background:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--navy);font-weight:700}
+.li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.li:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid var(--line);padding:6px 2px 10px;z-index:5}
+nav button{flex:1;border:0;background:none;font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--navy);font-weight:700}
 .tab{display:none}.tab.on{display:block}
 .toast{position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;text-align:center;display:none;z-index:9}
-.seg{display:flex;background:#E8EEF8;border-radius:11px;padding:3px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;color:var(--blue);cursor:pointer}.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat div{background:#fff;border-radius:12px;padding:10px;text-align:center}.stat b{font-size:20px;color:var(--navy);display:block}.stat span{font-size:11px;color:var(--mut)}
+.seg{display:flex;background:#E8EEF8;border-radius:11px;padding:3px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;font-weight:600;color:var(--blue);cursor:pointer;font-size:13px}.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat div{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 1px 3px rgba(20,33,61,.07)}.stat b{font-size:20px;color:var(--navy);display:block}.stat span{font-size:11px;color:var(--mut)}
+.carhero{display:flex;gap:12px;align-items:center}.carimg{width:96px;height:58px;flex:none}
+.plate{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:1px 7px;font-weight:700;font-size:13px;letter-spacing:.5px;background:#fff;margin-top:4px}
+.empty{border:2px dashed #C9D3E3;background:#FAFCFF;text-align:center;cursor:pointer}
+.faq{border-bottom:1px solid var(--line);padding:11px 0}.faq:last-child{border:0}.faq b{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--navy);cursor:pointer}.faq p{display:none;font-size:13.5px;color:var(--ink);margin-top:7px;line-height:1.45}.faq.on p{display:block}.faq.on b span{transform:rotate(45deg)}
+.lamp{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none;color:#fff;font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.lbl{font-size:12px;color:var(--mut);margin:8px 0 4px;display:block}
 </style></head><body>
 <header><div class="t"><img class="logo" src="data:image/jpeg;base64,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" alt="Zamon"><div><h1>Zamon Avtoservis</h1><p id="hello">Paxtaobod · diagnostika va servis</p></div></div></header>
 
 <div class="wrap">
-<!-- BOSH -->
+<!-- ===== BOSH ===== -->
 <section class="tab on" id="t-bosh">
-  <div class="card car" onclick="carEdit(true)" style="cursor:pointer"><div><div class="mut">Mening mashinam</div><b id="carModel" style="font-size:16px">—</b></div><div class="plate" id="carPlate" style="display:none"></div><span id="carAdd" class="chip">+ Qo'shish</span></div>
-  <div class="card" id="carForm" style="display:none"><h3>🚗 Mashinangiz</h3><div class="grid2"><input id="pModel" placeholder="Model: Cobalt"><input id="pPlate" placeholder="Raqam: 60 A 123 BC"></div>
-    <input id="pTel" placeholder="Telefon: +998 90 123 45 67" style="margin-top:8px"><button class="btn" onclick="carSave()">Saqlash</button></div>
-  <div class="card" id="moyCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🛢 Moy almashtirish</h3><span class="mut" id="moyKun"></span></div>
-    <div class="bar"><i id="moyBar" style="width:0"></i></div><div class="mut" id="moySana">Eslatma belgilanmagan</div></div>
+  <div class="card" id="carHome" onclick="go('mashina')" style="cursor:pointer"></div>
+  <div class="card" id="healthMini" onclick="go('mashina')" style="cursor:pointer"></div>
   <div class="grid2">
-    <button class="qa" onclick="go('tek')"><div class="ic" style="background:#E8EEF8">🔎</div><b>Uyda tekshirish</b><span>kod bo'yicha nosozlik</span></button>
-    <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#FFF3D6">📅</div><b>Navbatga yozilish</b><span>kun va soatni tanlang</span></button>
-    <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#E3F2EA">💰</div><b>Narx hisobi</b><span>taxminiy kalkulyator</span></button>
-    <button class="qa" onclick="go('tarix')"><div class="ic" style="background:#FDE8E8">🔔</div><b>Eslatmalar</b><span>tarix va keyingi tashrif</span></button>
+    <button class="qa" onclick="go('tek')"><div class="ic" style="background:#E8EEF8">🔎</div><b>Uyda tekshirish</b><span>kod va panel chiroqlari</span></button>
+    <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#FFF3D6">📅</div><b>Navbat va narx</b><span>kun, soat, kalkulyator</span></button>
+    <button class="qa" onclick="go('mashina');setTimeout(()=>$('rasmCard').scrollIntoView({behavior:'smooth'}),100)"><div class="ic" style="background:#E3F2EA">📷</div><b>Rasm yuborish</b><span>ustaga nosozlik rasmi</span></button>
+    <button class="qa" onclick="go('savol')"><div class="ic" style="background:#FDE8E8">❓</div><b>Savol-javob</b><span>ko'p so'raladiganlar</span></button>
   </div>
-  <div class="card" style="margin-top:12px"><h3>Yaqin tashriflar</h3><div id="yaqin" class="mut">Hozircha yo'q</div></div>
+  <div class="card" style="margin-top:12px"><h3>📅 Yaqin tashriflar</h3><div id="yaqin" class="mut">Hozircha yo'q</div></div>
 </section>
 
-<!-- TEKSHIRISH -->
+<!-- ===== TEKSHIRISH ===== -->
 <section class="tab" id="t-tek">
-  <div class="card"><h3>🔎 Nosozlikni uyda bilish</h3>
-    <div class="mut" style="margin-bottom:8px">Skaner yoki panel ko'rsatgan kodni yozing (bir nechtasini bo'sh joy bilan)</div>
-    <input id="kodIn" placeholder="masalan: P0301 P0171" autocapitalize="characters">
-    <div class="chips"><button class="chip" onclick="kodQ('P0301')">P0301</button><button class="chip" onclick="kodQ('P0171')">P0171</button><button class="chip" onclick="kodQ('P0420')">P0420</button><button class="chip" onclick="kodQ('P0335')">P0335</button></div>
-    <button class="btn" onclick="tekshir()">Tekshirish</button></div>
-  <div id="natija"></div>
+  <div class="seg" id="segTek"><button class="on" onclick="segT(0)">Xato kodi</button><button onclick="segT(1)">Panel chiroqlari</button></div>
+  <div id="tek0">
+    <div class="card"><h3>🔎 Nosozlikni uyda bilish</h3>
+      <div class="mut" style="margin-bottom:8px">Skaner yoki OBD adapter ko'rsatgan kodni yozing (bir nechtasini bo'sh joy bilan)</div>
+      <input id="kodIn" placeholder="masalan: P0301 P0171" autocapitalize="characters">
+      <div class="chips"><button class="chip" onclick="kodQ('P0301')">P0301</button><button class="chip" onclick="kodQ('P0171')">P0171</button><button class="chip" onclick="kodQ('P0420')">P0420</button><button class="chip" onclick="kodQ('P0335')">P0335</button></div>
+      <button class="btn" onclick="tekshir()">Tekshirish</button></div>
+    <div id="natija"></div>
+  </div>
+  <div id="tek1" style="display:none"><div class="card"><h3>🚨 Paneldagi chiroq nimani bildiradi?</h3><div class="mut" style="margin-bottom:4px">Qizil — darhol to'xtang. Sariq — tez orada tekshirtiring.</div><div id="lamps"></div></div></div>
 </section>
 
-<!-- NAVBAT -->
+<!-- ===== NAVBAT ===== -->
 <section class="tab" id="t-navbat">
   <div class="card"><h3>1. Xizmatlar va taxminiy narx</h3><div id="svList"></div>
     <div class="total"><span>Taxminiy jami</span><span id="jami">0 so'm</span></div></div>
   <div class="card"><h3>2. Kun</h3><div class="days" id="days"></div></div>
   <div class="card"><h3>3. Vaqt</h3><div class="times" id="times"></div></div>
-  <div class="card"><h3>4. Mashina</h3><div class="grid2"><input id="fModel" placeholder="Model (Cobalt)"><input id="fPlate" placeholder="Raqam (60 A 123 BC)"></div>
-    <input id="fTel" placeholder="Telefon" style="margin-top:8px"><button class="btn am" onclick="yozil()">Navbatga yozilish</button></div>
+  <div class="card"><h3>4. Izoh (ixtiyoriy)</h3><input id="nIzoh" placeholder="Masalan: chap tomondan taqillaydi"><div class="mut" id="nCar" style="margin-top:8px"></div>
+    <button class="btn am" onclick="yozil()">Navbatga yozilish</button></div>
 </section>
 
-<!-- TARIX -->
-<section class="tab" id="t-tarix">
+<!-- ===== MASHINAM ===== -->
+<section class="tab" id="t-mashina">
+  <div class="card"><h3>🚗 Mashinam</h3>
+    <div id="carView"></div>
+    <div id="carForm" style="display:none">
+      <span class="lbl">Model</span><select id="pModel"></select>
+      <div class="grid2"><div><span class="lbl">Davlat raqami</span><input id="pPlate" placeholder="60 A 123 BC"></div><div><span class="lbl">Yili</span><input id="pYil" inputmode="numeric" placeholder="2021"></div></div>
+      <div class="grid2"><div><span class="lbl">Probeg (km)</span><input id="pKm" inputmode="numeric" placeholder="85000"></div><div><span class="lbl">Telefon</span><input id="pTel" inputmode="tel" placeholder="+998 90 ..."></div></div>
+      <button class="btn" onclick="carSave()">Saqlash</button>
+    </div>
+  </div>
+  <div class="card"><div class="row sp"><h3 style="margin:0">🩺 Mashina holati</h3><span class="mut">usta yangilaydi</span></div><div id="holat" style="margin-top:6px"></div></div>
+  <div class="card" id="rasmCard"><h3>📷 Mashina rasmlari</h3><div class="mut">Nosozlik, chiziq yoki zarba joyini suratga oling — usta ko'rib, javob beradi.</div>
+    <input type="file" id="rFile" accept="image/*" style="margin-top:10px"><input id="rIzoh" placeholder="Izoh: nima bo'ldi?" style="margin-top:8px">
+    <button class="btn ln" onclick="rasmYubor()">Ustaga yuborish</button><div class="gal" id="gal"></div></div>
   <div class="card"><h3>🔔 Eslatmalar</h3><div id="eslList" class="mut">Yo'q</div></div>
-  <div class="card"><h3>📋 Diagnostika tarixi</h3><div id="hisList" class="mut">Yo'q</div></div>
+  <div class="card"><h3>🧾 Xizmatlar tarixi</h3><div id="hisList" class="mut">Yo'q</div></div>
 </section>
 
-<!-- ADMIN -->
+<!-- ===== SAVOL-JAVOB ===== -->
+<section class="tab" id="t-savol">
+  <div class="card"><h3>❓ Ko'p beriladigan savollar</h3><div id="faq"></div></div>
+  <div class="card"><h3>💡 Foydali maslahatlar</h3><div id="tips"></div></div>
+  <div class="card"><h3>📍 Aloqa</h3>
+    <div class="li"><div class="ic" style="background:#E8EEF8">📍</div><div><b>Manzil</b><div class="mut">Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy</div></div></div>
+    <div class="li"><div class="ic" style="background:#FFF3D6">🕘</div><div><b>Ish vaqti</b><div class="mut">Servis 9:00–18:00 · Avtomoyka 24/7</div></div></div>
+    <div class="li"><div class="ic" style="background:#E3F2EA">💳</div><div><b>To'lov</b><div class="mut">Naqd, Click, Payme, karta</div></div></div>
+    <button class="btn ln" onclick="savolYoz()">Ustaga savol yozish</button></div>
+</section>
+
+<!-- ===== USTA (ADMIN) ===== -->
 <section class="tab" id="t-admin">
-  <div class="stat"><div><b id="sBugun">0</b><span>bugun navbat</span></div><div><b id="sHafta">0</b><span>shu hafta</span></div><div><b id="sBand">0%</b><span>bandlik</span></div></div>
-  <div class="seg"><button class="on" onclick="seg(0)">Navbatlar</button><button onclick="seg(1)">Hisobot</button><button onclick="seg(2)">Eslatma</button></div>
+  <div class="stat"><div><b id="sBugun">0</b><span>bugun navbat</span></div><div><b id="sHafta">0</b><span>kelayotgan</span></div><div><b id="sBand">0%</b><span>bugungi bandlik</span></div></div>
+  <div class="seg" id="segA"><button class="on" onclick="seg(0)">Navbat</button><button onclick="seg(1)">Hisobot</button><button onclick="seg(2)">Bajarildi</button><button onclick="seg(3)">Eslatma</button></div>
   <div id="a0" class="card"><h3>📅 Kelayotgan navbatlar</h3><div id="aNav" class="mut">Yo'q</div></div>
-  <div id="a1" class="card" style="display:none"><h3>📋 Mijozga hisobot yuborish</h3>
-    <input id="hQ" placeholder="Telefon yoki mashina raqami"><input id="hK" placeholder="Kodlar: P0301 P0171" style="margin-top:8px">
-    <button class="btn" onclick="aHisobot()">Hisobotni yuborish</button></div>
-  <div id="a2" class="card" style="display:none"><h3>🗓 Keyingi kelish / moy eslatmasi</h3>
-    <input id="eQ" placeholder="Telefon yoki mashina raqami">
-    <select id="eT" style="margin-top:8px"><option value="moy">Moy almashtirish</option><option value="tashrif">Keyingi tashrif</option><option value="razval">Razval tekshiruvi</option><option value="texxizmat">Texnik xizmat</option></select>
+  <div id="a1" class="card" style="display:none"><h3>📋 Diagnostika hisobotini yuborish</h3>
+    <input id="hQ" placeholder="Mijoz telefoni yoki mashina raqami"><input id="hK" placeholder="Kodlar: P0301 P0171" style="margin-top:8px">
+    <button class="btn" onclick="aHisobot()">Hisobotni mijozga yuborish</button></div>
+  <div id="a2" class="card" style="display:none"><h3>🔧 Bajarilgan ishni qayd etish</h3>
+    <input id="xQ" placeholder="Mijoz telefoni yoki mashina raqami"><input id="xKm" inputmode="numeric" placeholder="Hozirgi probeg, km" style="margin-top:8px">
+    <div class="chips" id="xTur"></div><input id="xI" placeholder="Izoh: 5W-30, Mann filtri" style="margin-top:8px">
+    <button class="btn" onclick="aXizmat()">Saqlash — mijoz holati yangilanadi</button></div>
+  <div id="a3" class="card" style="display:none"><h3>🗓 Keyingi kelishni belgilash</h3>
+    <input id="eQ" placeholder="Mijoz telefoni yoki mashina raqami">
+    <select id="eT" style="margin-top:8px"><option value="tashrif">Keyingi tashrif</option><option value="moy">Moy almashtirish</option><option value="razval">Razval tekshiruvi</option><option value="texxizmat">Texnik xizmat</option></select>
     <input id="eS" type="date" style="margin-top:8px"><input id="eI" placeholder="Izoh (ixtiyoriy)" style="margin-top:8px">
     <button class="btn am" onclick="aEslatma()">Belgilash va mijozga yuborish</button></div>
 </section>
@@ -113,7 +149,8 @@ nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--navy);fo
   <button class="on" data-t="bosh" onclick="go('bosh')"><i>🏠</i>Bosh</button>
   <button data-t="tek" onclick="go('tek')"><i>🔎</i>Tekshirish</button>
   <button data-t="navbat" onclick="go('navbat')"><i>📅</i>Navbat</button>
-  <button data-t="tarix" onclick="go('tarix')"><i>🔔</i>Tarix</button>
+  <button data-t="mashina" onclick="go('mashina')"><i>🚗</i>Mashinam</button>
+  <button data-t="savol" onclick="go('savol')"><i>❓</i>Savollar</button>
   <button data-t="admin" onclick="go('admin')" id="navAdmin" style="display:none"><i>👨‍🔧</i>Usta</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -124,58 +161,102 @@ const DEMO = P.get('demo') === '1' || !(TG && TG.initData);
 if (TG) { TG.ready(); TG.expand(); }
 const BAZA = {"P0300": {"tavsif": "Bir nechta silindrda o'z-o'zidan o't olish uzilishi", "sabab": "o't oldirish shamlari, katushka, forsunkalar, yonilg'i bosimi past, havo so'rilishi", "xavf": "yuqori", "tavsiya": "Uzoq yo'lga chiqmang. Shamlar va katushkalarni tekshirtiring", "narx_min": "80000", "narx_max": "400000"}, "P0301": {"tavsif": "1-silindrda o't olish uzilishi", "sabab": "1-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0302": {"tavsif": "2-silindrda o't olish uzilishi", "sabab": "2-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0303": {"tavsif": "3-silindrda o't olish uzilishi", "sabab": "3-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0304": {"tavsif": "4-silindrda o't olish uzilishi", "sabab": "4-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0171": {"tavsif": "Yonilg'i aralashmasi juda suyuq (1-qator)", "sabab": "havo so'rilishi (vakuum shlang), havo filtri, MAF datchigi, yonilg'i bosimi", "xavf": "past", "tavsiya": "Havo filtri va vakuum shlanglarini tekshirtiring", "narx_min": "30000", "narx_max": "200000"}, "P0172": {"tavsif": "Yonilg'i aralashmasi juda quyuq (1-qator)", "sabab": "forsunka oqishi, havo filtri iflos, kislorod datchigi", "xavf": "o'rtacha", "tavsiya": "Yonilg'i sarfi oshadi, forsunkalarni tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0420": {"tavsif": "Katalizator samaradorligi past (1-qator)", "sabab": "katalizator eskirgan, kislorod datchigi nosoz", "xavf": "past", "tavsiya": "Shoshilinch emas, keyingi texnik xizmatda tekshirtiring", "narx_min": "100000", "narx_max": "1500000"}, "P0130": {"tavsif": "Kislorod datchigi (1-qator, 1-datchik) zanjiri nosoz", "sabab": "datchik yoki uning simlari", "xavf": "past", "tavsiya": "Datchik va ulagichni tekshirtiring", "narx_min": "80000", "narx_max": "350000"}, "P0135": {"tavsif": "Kislorod datchigi isitkichi nosoz (1-qator, 1-datchik)", "sabab": "datchik isitkichi, saqlagich yoki sim", "xavf": "past", "tavsiya": "Datchikni tekshirtiring, yonilg'i sarfi oshishi mumkin", "narx_min": "80000", "narx_max": "350000"}, "P0101": {"tavsif": "Havo sarfi datchigi (MAF) ko'rsatkichi noto'g'ri", "sabab": "MAF iflos yoki nosoz, havo so'rilishi", "xavf": "o'rtacha", "tavsiya": "MAF datchigini tozalatib, tekshirtiring", "narx_min": "50000", "narx_max": "400000"}, "P0102": {"tavsif": "Havo sarfi datchigi (MAF) signali past", "sabab": "MAF nosoz, ulagich yoki sim uzilgan", "xavf": "o'rtacha", "tavsiya": "Datchik va simlarni tekshirtiring", "narx_min": "50000", "narx_max": "400000"}, "P0115": {"tavsif": "Sovutish suyuqligi harorat datchigi zanjiri nosoz", "sabab": "datchik yoki sim", "xavf": "o'rtacha", "tavsiya": "Harorat ko'rsatkichini kuzating, datchikni tekshirtiring", "narx_min": "40000", "narx_max": "150000"}, "P0117": {"tavsif": "Sovutish suyuqligi harorat datchigi signali past", "sabab": "datchik yoki sim qisqa tutashuvi", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring", "narx_min": "40000", "narx_max": "150000"}, "P0118": {"tavsif": "Sovutish suyuqligi harorat datchigi signali yuqori", "sabab": "datchik yoki sim uzilgan", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, ventilyator ishlashini kuzating", "narx_min": "40000", "narx_max": "150000"}, "P0113": {"tavsif": "So'rilayotgan havo harorati datchigi signali yuqori", "sabab": "datchik yoki sim uzilgan", "xavf": "past", "tavsiya": "Datchik va ulagichni tekshirtiring", "narx_min": "30000", "narx_max": "120000"}, "P0122": {"tavsif": "Drossel holati datchigi signali past", "sabab": "datchik nosoz yoki sim", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, tortish kuchi kamayishi mumkin", "narx_min": "50000", "narx_max": "250000"}, "P0123": {"tavsif": "Drossel holati datchigi signali yuqori", "sabab": "datchik nosoz yoki sim", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0325": {"tavsif": "Detonatsiya datchigi zanjiri nosoz", "sabab": "datchik, sim yoki ulagich", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, sifatli yonilg'i quying", "narx_min": "60000", "narx_max": "200000"}, "P0335": {"tavsif": "Tirsakli val holati datchigi zanjiri nosoz", "sabab": "datchik, sim, shkiv", "xavf": "yuqori", "tavsiya": "Dvigatel to'satdan o'chishi mumkin. Tezda tekshirtiring", "narx_min": "80000", "narx_max": "250000"}, "P0340": {"tavsif": "Taqsimlash vali holati datchigi zanjiri nosoz", "sabab": "datchik yoki sim", "xavf": "yuqori", "tavsiya": "Dvigatel o't olmasligi mumkin. Tezda tekshirtiring", "narx_min": "80000", "narx_max": "250000"}, "P0401": {"tavsif": "EGR tizimida gaz oqimi yetarli emas", "sabab": "EGR klapani yoki kanallar kuyindi bilan to'lgan", "xavf": "past", "tavsiya": "EGR klapanini tozalatib, tekshirtiring", "narx_min": "100000", "narx_max": "400000"}, "P0442": {"tavsif": "Yonilg'i bug'lari tizimida kichik oqish", "sabab": "bak qopqog'i, shlanglar", "xavf": "past", "tavsiya": "Bak qopqog'ini tekshiring, keyin shlanglarni", "narx_min": "20000", "narx_max": "150000"}, "P0455": {"tavsif": "Yonilg'i bug'lari tizimida katta oqish", "sabab": "bak qopqog'i yo'q yoki shikastlangan, shlang uzilgan", "xavf": "past", "tavsiya": "Bak qopqog'ini tekshiring", "narx_min": "20000", "narx_max": "150000"}, "P0500": {"tavsif": "Tezlik datchigi nosoz", "sabab": "datchik yoki sim", "xavf": "o'rtacha", "tavsiya": "Spidometr ishlashini tekshiring, datchikni almashtiring", "narx_min": "60000", "narx_max": "200000"}, "P0505": {"tavsif": "Salt yurish tezligini boshqarish tizimi nosoz", "sabab": "salt yurish regulyatori iflos yoki nosoz, havo so'rilishi", "xavf": "o'rtacha", "tavsiya": "Drossel va regulyatorni tozalatib, tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0562": {"tavsif": "Bort tarmog'i kuchlanishi past", "sabab": "akkumulyator, generator, kontaktlar", "xavf": "o'rtacha", "tavsiya": "Akkumulyator va generatorni tekshirtiring", "narx_min": "30000", "narx_max": "800000"}};
 const XIZ = [{"kod": "diag", "nomi": "Kompyuter diagnostikasi + hisobot", "narx": 60000}, {"kod": "ev", "nomi": "Elektromobil / gibrid diagnostikasi", "narx": 100000}, {"kod": "razval", "nomi": "Kompyuterli razval-sxojdeniye", "narx": 80000}, {"kod": "balans", "nomi": "G'ildirak balansi (4 ta)", "narx": 40000}, {"kod": "shina", "nomi": "Shinomontaj (4 ta)", "narx": 30000}, {"kod": "moy", "nomi": "Moy almashtirish (ish haqi)", "narx": 30000}, {"kod": "osma", "nomi": "Osma (podveska) diagnostikasi", "narx": 40000}, {"kod": "kuzov", "nomi": "Kuzov geometriyasini tiklash (dan)", "narx": 1000000}, {"kod": "moyka", "nomi": "Avtomoyka (o'zi-o'ziga xizmat, o'rtacha)", "narx": 20000}];
+const HOLAT = {"moy": ["Dvigatel moyi va filtri", 7500, 90], "havo": ["Havo filtri", 15000, 365], "salon": ["Salon filtri", 15000, 365], "tormoz": ["Tormoz kolodkalari", 30000, 730], "sham": ["O't oldirish shamlari", 30000, 730], "antifriz": ["Antifriz", 40000, 730], "akb": ["Akkumulyator", 0, 1095], "razval": ["Razval va balans", 15000, 180], "grm": ["GRM tasmasi", 60000, 1460]};
+const MODELLAR = ['Chevrolet Cobalt','Chevrolet Nexia 3','Chevrolet Gentra','Chevrolet Lacetti','Chevrolet Spark','Chevrolet Damas','Chevrolet Labo','Daewoo Matiz','Chevrolet Malibu','Chevrolet Tracker','Chevrolet Onix','Chevrolet Captiva','Chevrolet Equinox','BYD Song Plus','BYD Chazor','Kia K5','Kia Sonet','Hyundai Elantra','Boshqa'];
+const LAMPS = [
+ ['qizil','🛢','Moy bosimi','Dvigatelda moy bosimi yo\'q. Darhol to\'xtang va dvigatelni o\'chiring, moy darajasini tekshiring. Yurish dvigatelni buzadi.'],
+ ['qizil','🌡','Dvigatel harorati','Dvigatel qizib ketgan. To\'xtang, sovushini kuting, antifriz darajasi va ventilyatorni tekshiring.'],
+ ['qizil','🔋','Akkumulyator / zaryad','Generator zaryad bermayapti. Ortiqcha iste\'molchilarni o\'chiring va servisga yeting.'],
+ ['qizil','(!)','Tormoz tizimi','Qo\'l tormozi tortilgan yoki tormoz suyuqligi kam. Suyuqlik kam bo\'lsa, yurmang.'],
+ ['qizil','👤','Xavfsizlik yostig\'i (Airbag)','Yostiq tizimi nosoz — avariyada ochilmasligi mumkin. Tez orada tekshirtiring.'],
+ ['sariq','⚙','Check Engine (dvigatel)','Dvigatel boshqaruvida xato. Yonib tursa — diagnostikaga yoziling; miltillasa — yuklamani kamaytiring, tezda keling.'],
+ ['sariq','ABS','ABS','Bloklanishga qarshi tizim nosoz. Tormoz ishlaydi, lekin sirpanchiqda ehtiyot bo\'ling.'],
+ ['sariq','(!)','Shina bosimi','Bir yoki bir nechta shinada bosim past. Bosimni tekshiring va to\'g\'rilang.'],
+ ['sariq','⛽','Yonilg\'i kam','Yonilg\'i 50–60 km ga yetadi. Yaqin shoxobchada to\'ldiring.'],
+ ['sariq','🛞','Rul kuchaytirgich (EPS)','Rul og\'irlashishi mumkin. Akkumulyator va EPS ni tekshirtiring.']];
+const FAQ = [["Ish vaqti qanday?", "Servis: har kuni 9:00–18:00. Avtomoyka (o'zi-o'ziga xizmat): 24/7."], ["Manzil qayerda?", "Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy (2-son texnikum hududi)."], ["Qanday to'lash mumkin?", "Naqd, Click, Payme va bank kartasi. Moyka postlari — Click/Payme yoki NFC karta."], ["Navbatsiz kelsam bo'ladimi?", "Bo'ladi, lekin ilovada navbatga yozilsangiz kutmaysiz."], ["Diagnostika qancha turadi va qancha vaqt oladi?", "Kompyuter diagnostikasi — 60 000 so'm, 20–30 daqiqa. Hisobot Telegramga o'zbek tilida keladi."], ["Elektromobil va gibridga xizmat qilasizmi?", "Ha: maxsus izolyatsiyalangan asbob va o'qitilgan usta bilan diagnostika — 100 000 so'm."], ["Moyni qachon almashtirish kerak?", "Odatda har 7 500–10 000 km yoki 3–6 oyda (moy turiga qarab). Ilova va bot eslatib turadi."], ["O'quvchilar ishlaydimi, sifat kafolati bormi?", "O'quvchilar faqat usta nazoratida, xavfsiz ishlarda yordam beradi. Har bir ishga usta javob beradi va kafolat beriladi."], ["Ehtiyot qismni o'zim olib kelsam bo'ladimi?", "Bo'ladi — faqat ish haqi olinadi. Xohlasangiz, usta mos qismni tavsiya qiladi."], ["Kod bazada chiqmasa-chi?", "Kodni botga yuboring — usta tekshirib, javob beradi va kod bazaga qo'shiladi."]];
+const TIPS = [['❄️','Qishga tayyorlash','Antifriz (-35°C), akkumulyator sig\'imi, qishki shina va oyna suyuqligi — noyabrgacha tekshiring.'],
+ ['🛣','Uzoq yo\'l oldidan','Moy, tormoz, shina bosimi, chiroqlar va zaxira g\'ildirakni tekshiring. Bepul ko\'rik uchun navbatga yoziling.'],
+ ['⛽','Yonilg\'ini tejash','Shina bosimi to\'g\'ri bo\'lsa — 3–5% tejaladi. Havo filtrini o\'z vaqtida almashtiring.'],
+ ['🔋','Elektromobil','Batareyani 20–80% oralig\'ida saqlang, tez quvvatlashni har kuni ishlatmang.']];
 const OY = ['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'], HK = ['Yak','Du','Se','Chor','Pay','Ju','Sha'];
 const som = n => Number(n).toLocaleString('ru-RU').replace(/,/g,' ') + " so'm";
 const $ = id => document.getElementById(id);
 const XN = {past:'PAST', "o'rtacha":"O'RTACHA", yuqori:'YUQORI'}, XC = {past:'', "o'rtacha":'ortacha', yuqori:'yuqori'};
-let sel = {xiz:new Set(), sana:null, vaqt:null};
+const HN = {yashil:'YAXSHI', sariq:'YAQINDA', qizil:'VAQTI KELDI', nomalum:'—'};
+let sel = {xiz:new Set(), sana:null, vaqt:null}, ME = {};
+const CAR_SVG = c => `<svg class="carimg" viewBox="0 0 120 60"><path d="M10 42 Q10 30 24 28 L38 16 Q42 12 50 12 L78 12 Q86 12 92 18 L102 28 Q114 30 114 42 L114 46 L10 46 Z" fill="${c}"/><path d="M42 18 L50 16 L64 16 L64 28 L32 28 Z M68 16 L80 16 Q86 16 90 22 L94 28 L68 28 Z" fill="#DCE6F5"/><circle cx="32" cy="46" r="9" fill="#14213D"/><circle cx="32" cy="46" r="4" fill="#B4BCC8"/><circle cx="92" cy="46" r="9" fill="#14213D"/><circle cx="92" cy="46" r="4" fill="#B4BCC8"/><rect x="104" y="33" width="9" height="4" rx="2" fill="#FFD36A"/></svg>`;
 
-async function api(url, body) {
+async function api(url, body, form) {
   if (DEMO) return demoApi(url, body);
-  const r = await fetch(url, {method: body ? 'POST' : 'GET', headers: {'Content-Type':'application/json','X-Init-Data': TG.initData}, body: body ? JSON.stringify(body) : undefined});
+  const h = {'X-Init-Data': TG.initData}; if (!form) h['Content-Type'] = 'application/json';
+  const r = await fetch(url, {method: body || form ? 'POST' : 'GET', headers: h, body: form || (body ? JSON.stringify(body) : undefined)});
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.xato || 'Xato'); return j;
 }
-function demoApi(url, body) {
+function demoApi(url) {
   const iso = d => d.toISOString().slice(0,10), t = new Date(), add = n => { const d = new Date(t); d.setDate(d.getDate()+n); return iso(d); };
-  if (url.startsWith('/api/men')) return {mijoz:{ism:'Sardor', model:'Chevrolet Cobalt', mashina:'60 A 123 BC', telefon:'+998 90 123 45 67'}, admin: P.get('admin')==='1',
+  if (url.startsWith('/api/men')) return {mijoz:{ism:'Sardor', model:'Chevrolet Cobalt', mashina:'60 A 123 BC', telefon:'+998 90 123 45 67', yil:'2021', km:86400}, admin: P.get('admin')==='1',
     navbatlar:[{sana:add(2), vaqt:'10:00', xizmat:'Kompyuterli razval-sxojdeniye'}],
-    eslatmalar:[{tur:'moy', sana:add(34), izoh:'moy almashtirish vaqti', yaratildi:add(-56)},{tur:'tashrif', sana:add(60), izoh:'osmani qayta tekshirish'}],
-    hisobotlar:[{yaratildi:add(-56)+' 14:20', kodlar:'P0301 P0171', usta:'Diagnostika ustasi'}]};
+    eslatmalar:[{tur:'moy', sana:add(34), izoh:'5W-30, 91 400 km da'},{tur:'tashrif', sana:add(60), izoh:'osmani qayta tekshirish'}],
+    hisobotlar:[{yaratildi:add(-56)+' 14:20', kodlar:'P0301 P0171', usta:'Diagnostika ustasi'}],
+    tarix:[{sana:add(-56), tur:'moy', km:83900, izoh:'5W-30'},{sana:add(-56), tur:'havo', km:83900, izoh:''},{sana:add(-150), tur:'razval', km:79000, izoh:''}],
+    holat:[{tur:'moy',nomi:'Dvigatel moyi va filtri',holat:'yashil',foiz:62,matn:'qoldi: 5 000 km yoki 34 kun'},{tur:'havo',nomi:'Havo filtri',holat:'yashil',foiz:20,matn:'qoldi: 12 500 km yoki 309 kun'},{tur:'razval',nomi:'Razval va balans',holat:'sariq',foiz:83,matn:'qoldi: 30 kun'},{tur:'tormoz',nomi:'Tormoz kolodkalari',holat:'qizil',foiz:100,matn:'almashtirish vaqti keldi'},{tur:'akb',nomi:'Akkumulyator',holat:'nomalum',foiz:0,matn:"ma'lumot yo'q — servisda tekshiriladi"}],
+    rasmlar:[]};
   if (url.startsWith('/api/bandlik')) return ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'].map((v,i)=>({vaqt:v, band:[1,4,5].includes(i)}));
   if (url.startsWith('/api/admin/navbatlar')) return [{sana:add(0),vaqt:'09:00',xizmat:'Kompyuter diagnostikasi + hisobot',ism:'Jahongir',telefon:'+998 91 222 33 44',mashina:'60 B 456 CA'},{sana:add(0),vaqt:'11:00',xizmat:'Razval, balans',ism:'Dilshod',telefon:'+998 93 555 66 77',mashina:'60 C 789 AB'},{sana:add(0),vaqt:'15:00',xizmat:'Moy almashtirish',ism:'Sardor',telefon:'+998 90 123 45 67',mashina:'60 A 123 BC'},{sana:add(1),vaqt:'10:00',xizmat:'Elektromobil diagnostikasi',ism:'Aziz',telefon:'+998 97 111 22 33',mashina:'60 D 321 BA'}];
   return {ok:true, mijoz:'Sardor'};
 }
 function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success'); }
 function go(t) { document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.id === 't-' + t)); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); window.scrollTo(0,0); if (t==='admin') admin(); }
-const fdate = s => { const d = new Date(s); return d.getDate() + '-' + OY[d.getMonth()]; };
-const dleft = s => Math.ceil((new Date(s) - new Date(new Date().toISOString().slice(0,10))) / 864e5);
+const fdate = s => { const d = new Date(s); return d.getDate() + '-' + OY[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''); };
+const km = n => n ? Number(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' km' : '';
+const TN = {moy:'🛢 Moy almashtirish', tashrif:'📅 Keyingi tashrif', razval:'🎯 Razval tekshiruvi', texxizmat:'🔧 Texnik xizmat'};
+
+function holatRow(h) { return `<div class="li" style="display:block"><div class="row sp"><b style="font-size:14px">${h.nomi}</b><span class="badge ${h.holat}">${HN[h.holat]}</span></div>
+  <div class="bar"><i class="${h.holat}" style="width:${h.holat==='nomalum'?0:Math.max(6,h.foiz)}%"></i></div><div class="mut">${h.matn}</div></div>`; }
 
 async function yukla() {
-  const d = await api('/api/men'); const m = d.mijoz || {};
+  const d = await api('/api/men'); ME = d; const m = d.mijoz || {}; const bor = m.model || m.mashina;
   $('hello').textContent = 'Salom, ' + (m.ism || (TG && TG.initDataUnsafe.user && TG.initDataUnsafe.user.first_name) || 'mehmon') + '!';
-  $('carModel').textContent = m.model || 'Mashinani kiriting';
-  $('carPlate').textContent = m.mashina || ''; $('carPlate').style.display = m.mashina ? 'block' : 'none'; $('carAdd').style.display = (m.model || m.mashina) ? 'none' : 'inline-block';
-  $('pModel').value = m.model || ''; $('pPlate').value = m.mashina || ''; $('pTel').value = m.telefon || '';
-  if (!moyBor(d)) $('moySana').textContent = "Moy almashtirilgach, usta keyingi sanani belgilaydi — eslatma Telegramga keladi";
-  $('fModel').value = m.model || ''; $('fPlate').value = m.mashina || ''; $('fTel').value = m.telefon || '';
-  const moy = (d.eslatmalar || []).find(e => e.tur === 'moy');
-  if (moy) { const k = dleft(moy.sana), p = Math.max(5, Math.min(100, 100 - k / 90 * 100)); $('moyKun').textContent = k + ' kun qoldi'; $('moyBar').style.width = p + '%'; $('moySana').textContent = 'Keyingi almashtirish: ' + fdate(moy.sana) + ' · eslatma Telegramga keladi'; }
+  $('carHome').className = 'card' + (bor ? '' : ' empty');
+  $('carHome').innerHTML = bor ? `<div class="carhero">${CAR_SVG('#1F4E9A')}<div><div class="mut">Mening mashinam</div><b style="font-size:16px">${m.model||''}</b><br>${m.mashina?`<span class="plate">${m.mashina}</span>`:''} <span class="mut">${[m.yil, km(m.km)].filter(Boolean).join(' · ')}</span></div></div>`
+    : `<div style="font-size:28px">🚗</div><b style="color:var(--navy)">Mashinangizni qo'shing</b><div class="mut">Model, raqam va probeg — holat va eslatmalar uchun</div>`;
+  const hh = (d.holat || []).filter(h => h.holat !== 'nomalum');
+  const yomon = hh.filter(h => h.holat !== 'yashil');
+  $('healthMini').innerHTML = `<div class="row sp"><h3 style="margin:0">🩺 Mashina holati</h3><span class="mut">batafsil ›</span></div>` +
+    (hh.length ? (yomon.length ? yomon.slice(0,2).map(holatRow).join('') : `<div class="kv">✅ Hammasi joyida. Keyingi: ${hh.map(h=>h.nomi+' — '+h.matn).slice(0,1)}</div>`)
+      : `<div class="mut" style="margin-top:6px">Servisda birinchi tashrifdan keyin moy, filtr, tormoz, razval holati shu yerda ko'rinadi.</div>`);
   $('yaqin').innerHTML = (d.navbatlar || []).length ? d.navbatlar.map(n => `<div class="li"><div class="ic" style="background:#FFF3D6">📅</div><div><b>${fdate(n.sana)}, ${n.vaqt}</b><div class="mut">${n.xizmat}</div></div></div>`).join('') : "Hozircha yo'q";
-  const TN = {moy:'🛢 Moy almashtirish', tashrif:'📅 Keyingi tashrif', razval:'🎯 Razval tekshiruvi', texxizmat:'🔧 Texnik xizmat'};
+  // mashinam
+  $('carView').innerHTML = bor ? `<div class="carhero">${CAR_SVG('#1F4E9A')}<div><b style="font-size:16px">${m.model||''}</b><br>${m.mashina?`<span class="plate">${m.mashina}</span>`:''}<div class="mut" style="margin-top:4px">${[m.yil?m.yil+'-yil':'', km(m.km), m.telefon].filter(Boolean).join(' · ')}</div></div></div><button class="btn ln" onclick="carEdit()">✏️ O'zgartirish / probegni yangilash</button>` : '';
+  $('carForm').style.display = bor ? 'none' : 'block';
+  $('pModel').innerHTML = '<option value="">Tanlang</option>' + MODELLAR.map(x => `<option ${x===m.model?'selected':''}>${x}</option>`).join('');
+  if (m.model && !MODELLAR.includes(m.model)) $('pModel').innerHTML += `<option selected>${m.model}</option>`;
+  $('pPlate').value = m.mashina || ''; $('pYil').value = m.yil || ''; $('pKm').value = m.km || ''; $('pTel').value = m.telefon || '';
+  $('holat').innerHTML = (d.holat || []).map(holatRow).join('');
+  $('nCar').textContent = bor ? '🚗 ' + [m.model, m.mashina].filter(Boolean).join(' · ') : "Mashinani «Mashinam» bo'limida kiriting";
   $('eslList').innerHTML = (d.eslatmalar || []).length ? d.eslatmalar.map(e => `<div class="li"><div><b>${TN[e.tur] || e.tur}</b><div class="mut">${fdate(e.sana)} · ${e.izoh || ''}</div></div></div>`).join('') : "Yo'q";
-  $('hisList').innerHTML = (d.hisobotlar || []).length ? d.hisobotlar.map(h => `<div class="li"><div><b>${h.kodlar}</b><div class="mut">${h.yaratildi} · ${h.usta || ''}</div></div></div>`).join('') : "Yo'q";
+  const tar = (d.tarix || []).map(t => `<div class="li"><div class="ic" style="background:#E3F2EA">🔧</div><div><b>${(HOLAT[t.tur]||[t.tur])[0]}</b><div class="mut">${fdate(t.sana)}${t.km?' · '+km(t.km):''}${t.izoh?' · '+t.izoh:''}</div></div></div>`)
+    .concat((d.hisobotlar || []).map(h => `<div class="li"><div class="ic" style="background:#E8EEF8">📋</div><div><b>Diagnostika: ${h.kodlar}</b><div class="mut">${h.yaratildi} · ${h.usta || ''}</div></div></div>`));
+  $('hisList').innerHTML = tar.length ? tar.join('') : "Yo'q";
+  $('gal').innerHTML = (d.rasmlar || []).map(r => `<img src="/rasmlar/${r.fayl}" alt="">`).join('');
   if (d.admin) $('navAdmin').style.display = 'flex';
 }
-function moyBor(d) { return (d.eslatmalar || []).some(e => e.tur === 'moy'); }
-function carEdit(on) { $('carForm').style.display = on ? 'block' : 'none'; if (on) $('pModel').focus(); }
-async function carSave() { try { await api('/api/profil', {model:$('pModel').value, mashina:$('pPlate').value, telefon:$('pTel').value}); carEdit(false); toast('✅ Saqlandi'); yukla(); } catch (e) { toast('❗ ' + e.message); } }
+function carEdit() { $('carForm').style.display = 'block'; $('carView').innerHTML = ''; }
+async function carSave() { try { await api('/api/profil', {model:$('pModel').value, mashina:$('pPlate').value.toUpperCase(), yil:$('pYil').value, km:$('pKm').value, telefon:$('pTel').value}); toast('✅ Saqlandi'); yukla(); } catch (e) { toast('❗ ' + e.message); } }
+async function rasmYubor() {
+  const f = $('rFile').files[0]; if (!f) return toast('Avval rasm tanlang');
+  const fd = new FormData(); fd.append('rasm', f); fd.append('izoh', $('rIzoh').value);
+  try { await api('/api/rasm', null, fd); $('rFile').value = ''; $('rIzoh').value = ''; toast('✅ Rasm ustaga yuborildi'); yukla(); } catch (e) { toast('❗ ' + e.message); }
+}
+function segT(i) { document.querySelectorAll('#segTek button').forEach((b, j) => b.classList.toggle('on', i === j)); $('tek0').style.display = i ? 'none' : 'block'; $('tek1').style.display = i ? 'block' : 'none'; }
 function kodQ(k) { $('kodIn').value = k; tekshir(); }
 async function tekshir() {
   const kk = $('kodIn').value.toUpperCase().replace(/,/g,' ').split(/\s+/).filter(Boolean); if (!kk.length) return;
   let lo = 0, hi = 0;
-  $('natija').innerHTML = kk.map(k => { const r = BAZA[k]; if (!r) return `<div class="card res"><b>${k}</b><div class="kv">Bu kod hozircha bazada yo'q. Ustamiz tekshirib beradi.</div></div>`;
+  $('natija').innerHTML = kk.map(k => { const r = BAZA[k]; if (!r) return `<div class="card res"><b>${k}</b><div class="kv">Bu kod hozircha bazada yo'q. Kodni botga yuboring — usta tekshirib beradi.</div></div>`;
     lo += +r.narx_min; hi += +r.narx_max;
-    return `<div class="card res ${XC[r.xavf]}"><div class="row" style="justify-content:space-between"><b style="font-size:16px">${k}</b><span class="badge ${XC[r.xavf]}">${XN[r.xavf]}</span></div>
+    return `<div class="card res ${XC[r.xavf]}"><div class="row sp"><b style="font-size:16px">${k}</b><span class="badge ${XC[r.xavf]}">${XN[r.xavf]}</span></div>
     <div class="kv" style="font-weight:600">${r.tavsif}</div><div class="kv"><b>Sabab:</b> ${r.sabab}</div><div class="kv"><b>Tavsiya:</b> ${r.tavsiya}</div>
     <div class="price">≈ ${som(r.narx_min)} – ${som(r.narx_max)}</div></div>`; }).join('') +
     (hi ? `<div class="total"><span>Taxminiy ta'mir</span><span>${som(lo)} – ${som(hi)}</span></div>` : '') +
@@ -197,22 +278,32 @@ async function vaqtlar() { const v = DEMO ? demoApi('/api/bandlik') : await fetc
   if (DEMO && !sel.vaqt && P.get('tab')==='navbat') sel.vaqt = '14:00';
   $('times').innerHTML = v.map(x => `<div class="tm ${x.band?'band':''} ${sel.vaqt===x.vaqt?'on':''}" ${x.band?'':`onclick="sel.vaqt='${x.vaqt}';vaqtlar()"`}>${x.vaqt}</div>`).join(''); }
 async function yozil() {
-  try { await api('/api/navbat', {xizmatlar:[...sel.xiz], sana:sel.sana, vaqt:sel.vaqt, model:$('fModel').value, mashina:$('fPlate').value, telefon:$('fTel').value});
+  const m = ME.mijoz || {};
+  try { await api('/api/navbat', {xizmatlar:[...sel.xiz], sana:sel.sana, vaqt:sel.vaqt, izoh:$('nIzoh').value, model:m.model, mashina:m.mashina, telefon:m.telefon});
     toast('✅ Navbatga yozildingiz! Tasdiq Telegramga keldi.'); yukla(); go('bosh'); } catch (e) { toast('❗ ' + e.message); }
 }
+function savolYoz() { if (TG) TG.close(); }
 async function admin() {
   const nn = await api('/api/admin/navbatlar'), bugun = new Date().toISOString().slice(0,10);
   const b = nn.filter(n => n.sana === bugun).length; $('sBugun').textContent = b; $('sHafta').textContent = nn.length; $('sBand').textContent = Math.round(b / 9 * 100) + '%';
-  $('aNav').innerHTML = nn.length ? nn.map(n => `<div class="li"><div class="ic" style="background:${n.sana===bugun?'#FFF3D6':'#E8EEF8'}">${n.vaqt.slice(0,2)}</div><div><b>${n.sana===bugun?'Bugun':fdate(n.sana)}, ${n.vaqt} · ${n.mashina||''}</b><div class="mut">${n.xizmat}</div><div class="mut">${n.ism||''} ${n.telefon||''}</div></div></div>`).join('') : "Yo'q";
+  $('aNav').innerHTML = nn.length ? nn.map(n => `<div class="li"><div class="ic" style="background:${n.sana===bugun?'#FFF3D6':'#E8EEF8'};font-size:13px;font-weight:700">${n.vaqt.slice(0,5)}</div><div><b>${n.sana===bugun?'Bugun':fdate(n.sana)} · ${n.mashina||''}</b><div class="mut">${n.xizmat}</div><div class="mut">${n.ism||''} ${n.telefon||''}${n.izoh?' · '+n.izoh:''}</div></div></div>`).join('') : "Yo'q";
 }
-function seg(i) { document.querySelectorAll('.seg button').forEach((b, j) => b.classList.toggle('on', i === j)); [0,1,2].forEach(j => $('a'+j).style.display = i === j ? 'block' : 'none'); }
+function seg(i) { document.querySelectorAll('#segA button').forEach((b, j) => b.classList.toggle('on', i === j)); [0,1,2,3].forEach(j => $('a'+j).style.display = i === j ? 'block' : 'none'); }
+let xTur = new Set();
+function xRender() { $('xTur').innerHTML = Object.entries(HOLAT).map(([k, v]) => `<button class="chip ${xTur.has(k)?'on':''}" onclick="xTur.has('${k}')?xTur.delete('${k}'):xTur.add('${k}');xRender()">${v[0]}</button>`).join(''); }
 async function aHisobot() { try { const r = await api('/api/admin/hisobot', {qidiruv:$('hQ').value, kodlar:$('hK').value}); toast('✅ Hisobot yuborildi: ' + (r.mijoz||'')); } catch (e) { toast('❗ ' + e.message); } }
+async function aXizmat() { try { const r = await api('/api/admin/xizmat', {qidiruv:$('xQ').value, km:$('xKm').value, turlar:[...xTur], izoh:$('xI').value}); toast('✅ Qayd etildi: ' + (r.mijoz||'')); xTur.clear(); xRender(); } catch (e) { toast('❗ ' + e.message); } }
 async function aEslatma() { try { const r = await api('/api/admin/eslatma', {qidiruv:$('eQ').value, tur:$('eT').value, sana:$('eS').value, izoh:$('eI').value}); toast('✅ Belgilandi va yuborildi: ' + (r.mijoz||'')); } catch (e) { toast('❗ ' + e.message); } }
 
-svRender(); kunlar(); yukla().then(() => {
+$('lamps').innerHTML = LAMPS.map(l => `<div class="li"><div class="lamp" style="background:${l[0]==='qizil'?'var(--r)':'var(--y)'};font-size:${l[1].length>2?'11px':'18px'}">${l[1]}</div><div><b style="font-size:14px">${l[2]}</b><div class="kv" style="margin-top:2px">${l[3]}</div></div></div>`).join('');
+$('faq').innerHTML = FAQ.map(f => `<div class="faq" onclick="this.classList.toggle('on')"><b>${f[0]}<span>＋</span></b><p>${f[1]}</p></div>`).join('');
+$('tips').innerHTML = TIPS.map(t => `<div class="li"><div class="ic" style="background:#E8EEF8">${t[0]}</div><div><b style="font-size:14px">${t[1]}</b><div class="kv" style="margin-top:2px">${t[2]}</div></div></div>`).join('');
+svRender(); kunlar(); xRender(); yukla().then(() => {
   if (P.get('tab')) go(P.get('tab'));
   if (P.get('kod')) kodQ(P.get('kod'));
+  if (P.get('lamp')) segT(1);
+  if (P.get('faq')) document.querySelectorAll('.faq')[0].classList.add('on');
   if (P.get('tab')==='navbat') { sel.xiz = new Set(['diag','razval','balans']); svRender(); }
-  if (P.get('seg')) { seg(+P.get('seg')); if (P.get('seg')==='2') { $('eQ').value='+998 90 123 45 67'; $('eS').value=new Date(Date.now()+90*864e5).toISOString().slice(0,10); $('eI').value='5W-30, 7 500 km da'; } }
+  if (P.get('seg')) { seg(+P.get('seg')); if (P.get('seg')==='2') { $('xQ').value='60 A 123 BC'; $('xKm').value='86400'; xTur = new Set(['moy','havo']); xRender(); $('xI').value='5W-30, Mann filtri'; } }
 });
 </script></body></html>

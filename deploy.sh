@@ -69,10 +69,12 @@ systemctl enable -q zamon
 systemctl restart zamon
 
 echo ">>> 5/7 Nginx va HTTPS"
+if [ ! -f /etc/nginx/sites-available/zamon ]; then
 cat > /etc/nginx/sites-available/zamon <<NGX
 server {
     listen 80;
     server_name $DOMEN;
+    client_max_body_size 12m;
     location / {
         proxy_pass http://127.0.0.1:$ZAMON_PORT;
         proxy_set_header Host \$host;
@@ -83,8 +85,14 @@ NGX
 ln -sf /etc/nginx/sites-available/zamon /etc/nginx/sites-enabled/zamon
 nginx -t || { echo "!!! nginx sozlamasida xato — boshqa loyihalarni buzmaslik uchun to'xtatildi"; rm -f /etc/nginx/sites-enabled/zamon; exit 1; }
 systemctl reload nginx
-certbot --nginx -d "$DOMEN" --non-interactive --agree-tos --register-unsafely-without-email --redirect || {
-  echo "!!! HTTPS sertifikat olinmadi. Domen shu serverga yo'naltirilganini (DNS A yozuvi) va 80/443 portlar ochiqligini tekshiring, keyin skriptni qayta ishga tushiring."; exit 1; }
+certbot --nginx -d "$DOMEN" --non-interactive --agree-tos --register-unsafely-without-email --redirect --keep-until-expiring || {
+  echo "!!! HTTPS sertifikat olinmadi. Domen shu serverga yo'naltirilganini va 80/443 portlar ochiqligini tekshiring, keyin skriptni qayta ishga tushiring."; exit 1; }
+else
+  echo "nginx sozlamasi bor — o'zgartirilmaydi"
+  grep -q client_max_body_size /etc/nginx/sites-available/zamon || sed -i "0,/server_name $DOMEN;/s//server_name $DOMEN;\n    client_max_body_size 12m;/" /etc/nginx/sites-available/zamon
+  grep -q "listen 443" /etc/nginx/sites-available/zamon && grep -q client_max_body_size /etc/nginx/sites-available/zamon && sed -i "s/listen 443 ssl;/listen 443 ssl;\n    client_max_body_size 12m;/" /etc/nginx/sites-available/zamon || true
+  nginx -t && systemctl reload nginx
+fi
 
 echo ">>> 6/7 Telegram bilan ulash"
 SECRET=${BOT_TOKEN%%:*}
@@ -102,7 +110,7 @@ curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyDescription" --data-urlenco
 
 Xizmatlar: kompyuter diagnostikasi, 3D razval, balans, elektromobil diagnostikasi, avtomoyka.
 📍 Shovruq MFY, Chamanzor ko'chasi, 70-uy." ; echo
-curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[{"command":"start","description":"Boshlash"},{"command":"yordam","description":"Yordam va manzil"},{"command":"id","description":"Telegram ID ni bilish"}]}' ; echo
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[{"command":"start","description":"Boshlash"},{"command":"savollar","description":"Ko‘p beriladigan savollar"},{"command":"yordam","description":"Yordam va manzil"},{"command":"id","description":"Telegram ID ni bilish"}]}' ; echo
 if [ -n "$ADMIN_IDS" ]; then for A in ${ADMIN_IDS//,/ }; do
 curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d "{\"scope\":{\"type\":\"chat\",\"chat_id\":$A},\"commands\":[{\"command\":\"bugun\",\"description\":\"Bugungi navbatlar\"},{\"command\":\"hisobot\",\"description\":\"Mijozga hisobot: tel P0301\"},{\"command\":\"keyingi\",\"description\":\"Keyingi kelish: tel sana izoh\"},{\"command\":\"moy\",\"description\":\"Moy eslatmasi: tel kun\"},{\"command\":\"yordam\",\"description\":\"Yordam\"}]}" >/dev/null
 done; fi

@@ -86,6 +86,33 @@ def kontakt(msg):
     db.mijoz_saqla(msg.chat.id, ism=msg.contact.first_name, telefon=msg.contact.phone_number)
     bot.send_message(msg.chat.id, "✅ Raqamingiz saqlandi. Endi usta hisobot va eslatmalarni sizga yubora oladi.", reply_markup=menyu())
 
+SAVOLLAR = [
+    ("Ish vaqti qanday?", "Servis: har kuni 9:00–18:00. Avtomoyka (o'zi-o'ziga xizmat): 24/7."),
+    ("Manzil qayerda?", "Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy (2-son texnikum hududi)."),
+    ("Qanday to'lash mumkin?", "Naqd, Click, Payme va bank kartasi. Moyka postlari — Click/Payme yoki NFC karta."),
+    ("Navbatsiz kelsam bo'ladimi?", "Bo'ladi, lekin ilovada navbatga yozilsangiz kutmaysiz."),
+    ("Diagnostika qancha turadi va qancha vaqt oladi?", "Kompyuter diagnostikasi — 60 000 so'm, 20–30 daqiqa. Hisobot Telegramga o'zbek tilida keladi."),
+    ("Elektromobil va gibridga xizmat qilasizmi?", "Ha: maxsus izolyatsiyalangan asbob va o'qitilgan usta bilan diagnostika — 100 000 so'm."),
+    ("Moyni qachon almashtirish kerak?", "Odatda har 7 500–10 000 km yoki 3–6 oyda (moy turiga qarab). Ilova va bot eslatib turadi."),
+    ("O'quvchilar ishlaydimi, sifat kafolati bormi?", "O'quvchilar faqat usta nazoratida, xavfsiz ishlarda yordam beradi. Har bir ishga usta javob beradi va kafolat beriladi."),
+    ("Ehtiyot qismni o'zim olib kelsam bo'ladimi?", "Bo'ladi — faqat ish haqi olinadi. Xohlasangiz, usta mos qismni tavsiya qiladi."),
+    ("Kod bazada chiqmasa-chi?", "Kodni botga yuboring — usta tekshirib, javob beradi va kod bazaga qo'shiladi."),
+]
+
+@bot.message_handler(commands=["savollar"])
+def savollar(msg):
+    bot.send_message(msg.chat.id, "❓ Ko'p beriladigan savollar\n\n" + "\n\n".join(f"• {q}\n{a}" for q, a in SAVOLLAR), reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+
+@bot.message_handler(content_types=["photo"])
+def rasm(msg):
+    m = db.mijoz(msg.chat.id) or {}
+    for a in ADMINS:
+        try:
+            bot.send_photo(a, msg.photo[-1].file_id, caption=f"📷 Mijoz rasmi: {m.get('ism') or msg.from_user.first_name} {m.get('telefon') or ''}\n{m.get('model') or ''} {m.get('mashina') or ''}\n{msg.caption or ''}")
+        except Exception:
+            pass
+    bot.send_message(msg.chat.id, "📷 Rasm ustaga yuborildi. Tez orada javob beramiz.")
+
 # ---------- usta / admin ----------
 def _mijoz_yoki_xato(msg, q):
     m = db.mijoz_top(q)

@@ -1,6 +1,6 @@
 # Zamon server: Telegram Mini App (ilova) + API + bot webhook
 # Ishga tushirish (server): gunicorn -w 2 -b 127.0.0.1:8000 app:app
-import os, json, hmac, hashlib, datetime
+import os, json, hmac, hashlib, datetime, uuid
 from urllib.parse import parse_qsl
 import telebot
 from flask import Flask, request, abort, jsonify, send_from_directory
@@ -9,6 +9,8 @@ from bot import bot, TOKEN, BASE, ADMINS, hisobot, jami_narx, ilova_tugmasi, adm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
+RASM_DIR = os.path.join(HERE, "rasmlar"); os.makedirs(RASM_DIR, exist_ok=True)
 SECRET = TOKEN.split(":")[0]
 DEV = os.environ.get("DEV") == "1"   # faqat sinov uchun
 VAQTLAR = [f"{h:02d}:00" for h in range(9, 18)]
@@ -68,13 +70,39 @@ def men():
     bugun = datetime.date.today().isoformat()
     return jsonify({"mijoz": db.mijoz(u["id"]), "admin": is_admin(u),
                     "navbatlar": db.navbatlar(u["id"], bugun), "eslatmalar": db.eslatmalar(u["id"]),
-                    "hisobotlar": db.hisobotlar(u["id"])})
+                    "hisobotlar": db.hisobotlar(u["id"]), "holat": db.holat(u["id"]),
+                    "tarix": db.xizmat_tarixi(u["id"])[:20], "rasmlar": db.rasmlar(u["id"])})
 
 @app.route("/api/profil", methods=["POST"])
 def profil():
     u = foydalanuvchi(); d = request.json or {}
-    db.mijoz_saqla(u["id"], mashina=d.get("mashina"), model=d.get("model"), telefon=d.get("telefon"))
+    km = "".join(ch for ch in str(d.get("km") or "") if ch.isdigit())
+    db.mijoz_saqla(u["id"], mashina=d.get("mashina"), model=d.get("model"), telefon=d.get("telefon"), yil=d.get("yil"), km=int(km) if km else None)
     return jsonify(ok=True)
+
+@app.route("/api/rasm", methods=["POST"])
+def rasm():
+    u = foydalanuvchi(); f = request.files.get("rasm")
+    if not f:
+        return jsonify(ok=False, xato="Rasm tanlanmadi"), 400
+    ext = os.path.splitext(f.filename or "")[1].lower()
+    if ext not in (".jpg", ".jpeg", ".png", ".webp", ".heic"):
+        ext = ".jpg"
+    nom = uuid.uuid4().hex + ext; yol = os.path.join(RASM_DIR, nom); f.save(yol)
+    izoh = request.form.get("izoh", "")
+    db.rasm_qosh(u["id"], nom, izoh)
+    m = db.mijoz(u["id"]) or {}
+    for a in ADMINS:
+        try:
+            with open(yol, "rb") as fh:
+                bot.send_photo(a, fh, caption=f"📷 Mijoz rasmi: {m.get('ism') or ''} {m.get('telefon') or ''}\n{m.get('model') or ''} {m.get('mashina') or ''}\n{izoh}")
+        except Exception:
+            pass
+    return jsonify(ok=True)
+
+@app.route("/rasmlar/<nom>")
+def rasm_fayl(nom):
+    return send_from_directory(RASM_DIR, os.path.basename(nom))
 
 @app.route("/api/navbat", methods=["POST"])
 def navbat():
@@ -129,6 +157,26 @@ def a_hisobot():
     matn = "📋 «Zamon Avtoservis» diagnostika hisoboti\n" + f"Sana: {db.now()}\n\n" + "\n\n".join(hisobot(k) for k in kodlar) + jami_narx(kodlar)
     bot.send_message(m["chat_id"], matn, reply_markup=ilova_tugmasi())
     db.hisobot_qosh(m["chat_id"], m.get("mashina") or "", " ".join(kodlar), u.get("first_name", ""))
+    return jsonify(ok=True, mijoz=m.get("ism"))
+
+@app.route("/api/admin/xizmat", methods=["POST"])
+def a_xizmat():
+    u = foydalanuvchi()
+    if not is_admin(u): abort(403)
+    d = request.json or {}
+    m = db.mijoz_top(d.get("qidiruv", ""))
+    turlar = [t for t in d.get("turlar", []) if t in db.HOLAT]
+    if not m or not turlar:
+        return jsonify(ok=False, xato="Mijoz yoki xizmat tanlanmadi"), 404
+    km = "".join(ch for ch in str(d.get("km") or "") if ch.isdigit()); km = int(km) if km else None
+    if km: db.mijoz_saqla(m["chat_id"], km=km)
+    for t in turlar:
+        db.xizmat_qosh(m["chat_id"], t, km, d.get("izoh", ""))
+        nom, km_int, kun_int = db.HOLAT[t]
+        if t in ("moy", "razval"):
+            db.eslatma_qosh(m["chat_id"], t, (datetime.date.today() + datetime.timedelta(days=kun_int)).isoformat(), f"{nom}" + (f", {km + km_int:,} km da".replace(",", " ") if km and km_int else ""))
+    nomlar = ", ".join(db.HOLAT[t][0] for t in turlar)
+    bot.send_message(m["chat_id"], f"🔧 Bajarildi: {nomlar}" + (f"\nProbeg: {km:,} km".replace(",", " ") if km else "") + "\nMashinangiz holati ilovada yangilandi, keyingi almashtirishni eslatamiz.", reply_markup=ilova_tugmasi())
     return jsonify(ok=True, mijoz=m.get("ism"))
 
 # ---------- Telegram webhook ----------
