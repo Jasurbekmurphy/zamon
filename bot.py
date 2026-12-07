@@ -4,9 +4,9 @@ import csv, os, re, datetime
 import telebot
 from telebot import types
 
-TOKEN = os.environ.get("BOT_TOKEN") or open("token.txt", encoding="utf-8").read().strip()
-bot = telebot.TeleBot(TOKEN)
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOKEN = os.environ.get("BOT_TOKEN") or open(os.path.join(HERE, "token.txt"), encoding="utf-8").read().strip()
+bot = telebot.TeleBot(TOKEN, threaded=False)
 
 def load_base():
     with open(os.path.join(HERE, "bilim_bazasi.csv"), encoding="utf-8") as f:
@@ -66,5 +66,7 @@ def kodlar(msg):
     for k in kodlar:
         bot.send_message(msg.chat.id, hisobot(k), reply_markup=menyu())
 
-print("Bot ishga tushdi. To'xtatish: Ctrl+C")
-bot.infinity_polling()
+if __name__ == "__main__":
+    bot.remove_webhook()
+    print("Bot ishga tushdi. To'xtatish: Ctrl+C")
+    bot.infinity_polling()
