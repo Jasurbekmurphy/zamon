@@ -1,0 +1,24 @@
+belgi;sabab;nima_qilish;xavf;narx_min;narx_max;xizmat
+Dvigatel o't olmaydi, starter aylanmaydi;akkumulyator o'tirgan, klemma bo'shagan, starter nosoz;"Klemmalarni tekshiring, boshqa mashinadan tok bilan o't oldiring; takrorlansa akkumulyator va generatorni tekshirtiring";o'rtacha;30000;900000;diag
+Starter aylanadi, lekin o't olmaydi;yonilg'i nasosi, sham, katushka, immobilayzer, yonilg'i kam;"Yonilg'i borligini tekshiring, nasos ovozini eshiting (kalit burilganda viz etadi); diagnostikaga keling";o'rtacha;60000;700000;diag
+Salt yurishda titraydi, aylanishi sakraydi;shamlar, katushka, drossel iflos, havo so'rilishi;Diagnostikaga yoziling — odatda sham va drossel tozalash bilan hal bo'ladi;o'rtacha;60000;400000;diag
+Yonilg'i sarfi oshib ketdi;havo filtri iflos, shina bosimi past, kislorod datchigi, forsunkalar;"Shina bosimini tekshiring, havo filtrini almashtiring; qolgan sababni diagnostika aniqlaydi";past;30000;400000;diag
+Dvigatel qizib ketyapti;antifriz kam yoki oqmoqda, ventilyator, termostat, pompa;"Darhol to'xtang, sovugach antifrizni tekshiring; qizib turgan radiator qopqog'ini ochmang";yuqori;50000;800000;diag
+Antifriz kamayib boryapti;shlang yoki radiator oqishi, pompa, silindr kallagi qistirmasi;"Mashina ostida dog' borligini qarang; oq tutun ham bo'lsa — tezda servisga";yuqori;50000;1500000;diag
+Moy oqyapti yoki tez kamayapti;salnik, karter qistirmasi, porshen halqalari;"Moy darajasini har hafta tekshiring; ko'k tutun bo'lsa — dvigatel diagnostikasi";o'rtacha;80000;2000000;moy
+Egzozdan qora tutun chiqadi;aralashma quyuq: forsunka, havo filtri, datchik;Havo filtrini tekshiring, diagnostikaga yoziling;o'rtacha;50000;500000;diag
+Egzozdan ko'k tutun chiqadi;moy yonmoqda: halqalar, salniklar;Moy darajasini kuzating, dvigatel diagnostikasiga yoziling;yuqori;200000;3000000;diag
+Egzozdan oq quyuq tutun (issiq dvigatelda);antifriz yonmoqda: qistirma;Haydashni to'xtating — dvigatelga jiddiy zarar;yuqori;500000;3000000;diag
+Tormozlaganda g'ijirlaydi yoki chiyillaydi;kolodkalar yeyilgan, disk notekis;Kolodkalarni tez orada almashtiring — disk ham shikastlanadi;o'rtacha;150000;800000;osma
+Tormoz pedali yumshoq yoki pastga tushib ketadi;tormoz suyuqligi kam, havo kirgan, oqish;Haydamang yoki juda ehtiyot bo'ling — darhol servisga;yuqori;50000;600000;osma
+Mashina bir tomonga tortadi;razval buzilgan, shina bosimi har xil, tormoz qisilgan;Shina bosimini tenglang va kompyuterli razvalga yoziling;o'rtacha;80000;300000;razval
+Tezlikda rul titraydi;g'ildirak balansi buzilgan, disk egilgan;Balanslashga yoziling (4 g'ildirak);past;40000;150000;balans
+Shina notekis yeyilyapti;razval-sxojdeniye buzilgan, osma qismlari yeyilgan;Kompyuterli razval va osma diagnostikasiga yoziling;o'rtacha;80000;400000;razval
+Chuqurda taqillaydi (podveska);amortizator, stabilizator vtulkasi, sharovoy, saylentblok;Osma diagnostikasiga yoziling — vaqtida almashtirilsa arzonroq;o'rtacha;40000;1000000;osma
+Rul og'irlashdi;EPS nosoz, akkumulyator kuchsiz, gidro suyuqlik kam;Akkumulyator va rul kuchaytirgichni tekshirtiring;yuqori;60000;1500000;diag
+Konditsioner sovutmayapti;freon kam, kompressor yoki ventilyator;Konditsioner tizimini tekshirtiring va freon to'ldiring;past;150000;1500000;diag
+Akkumulyator tez o'tirib qolyapti;akkumulyator eskirgan, generator zaryad bermaydi, tok sizmoqda;Akkumulyator va generatorni tekshirtiring;o'rtacha;30000;1200000;diag
+Uzatma qiyin ulanadi yoki AKPP turtki beradi;debriyaj, AKPP moyi, solenoidlar;Keskin haydamang, AKPP/debriyaj diagnostikasiga yoziling;yuqori;100000;3000000;diag
+Kuygan hid keladi;moy kollektorga tushmoqda, debriyaj, simlar qizigan;"To'xtab, kapot ostini ko'zdan kechiring; tutun bo'lsa — dvigatelni o'chiring";yuqori;50000;800000;diag
+Chiroqlar xira yonadi;generator kuchsiz, klemmalar oksidlangan, fara oynasi xiralashgan;Generator kuchlanishini tekshirtiring, faralarni polirovka qildiring;past;30000;400000;diag
+Elektromobil quvvatlanmaydi yoki zaryad tez tugaydi;quvvatlagich, BMS, batareya holati;"Boshqa quvvatlagichda sinab ko'ring; EV diagnostikasiga yoziling";o'rtacha;100000;2000000;ev

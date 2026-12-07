@@ -16,6 +16,13 @@ def load_base():
         return {r["kod"].upper(): r for r in csv.DictReader(f, delimiter=";")}
 
 BASE = load_base()
+
+def _csv(nom):
+    with open(os.path.join(HERE, nom), encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+TABLO = {r["kod"]: r for r in _csv("tablo_kodlari.csv")}
+BELGILAR = _csv("belgilar.csv")
 BELGI = {"past": "🟢 PAST", "o'rtacha": "🟡 O'RTACHA", "yuqori": "🔴 YUQORI"}
 KOD_RE = r"\b[PBCU][0-9A-F]{4}\b"
 
@@ -31,6 +38,14 @@ def hisobot(kod):
             f"Ehtimoliy sabab: {r['sabab']}\n"
             f"Tavsiya: {r['tavsiya']}\n"
             f"Taxminiy narx: {som(r['narx_min'])}–{som(r['narx_max'])} so'm")
+
+def tablo(kod):
+    r = TABLO.get(kod)
+    if not r:
+        return f"❔ Tablo kodi {kod} — bazada yo'q. Mashina modelini yozib, ustaga yuboring."
+    return (f"📟 Tablo kodi {kod}: {r['tavsif']}\n"
+            f"Xavf darajasi: {BELGI.get(r['xavf'], r['xavf'])}\n"
+            f"Nima qilish kerak: {r['tavsiya']}")
 
 def jami_narx(kodlar):
     rr = [BASE[k] for k in kodlar if k in BASE]
@@ -170,14 +185,42 @@ def admin_bugun(msg):
         return bot.send_message(msg.chat.id, "Bugun navbat yo'q.")
     bot.send_message(msg.chat.id, "📅 Bugungi navbatlar:\n" + "\n".join(f"{n['vaqt']} — {n['xizmat']} — {n.get('ism') or ''} {n.get('telefon') or ''}" for n in nn))
 
-# ---------- mijoz kodi ----------
+# ---------- mijoz: kod, tablo raqami yoki savol ----------
+def ustaga_savol(chat_id, ism, matn):
+    m = db.mijoz(chat_id) or {}
+    sarlavha = f"❓ Mijoz savoli: {m.get('ism') or ism or ''} {m.get('telefon') or ''}\n{m.get('model') or ''} {m.get('mashina') or ''}\n\n{matn}\n\n↩️ Javob berish uchun shu xabarga «Reply» qiling."
+    yuborildi = False
+    for a in ADMINS:
+        try:
+            x = bot.send_message(a, sarlavha)
+            db.savol_qosh(a, x.message_id, chat_id, matn); yuborildi = True
+        except Exception:
+            pass
+    return yuborildi
+
+@bot.message_handler(func=lambda m: m.from_user.id in ADMINS and m.reply_to_message is not None)
+def admin_javob(msg):
+    egasi = db.savol_egasi(msg.chat.id, msg.reply_to_message.message_id)
+    if not egasi:
+        return bot.send_message(msg.chat.id, "Bu xabar mijoz savoliga tegishli emas.")
+    bot.send_message(egasi, f"👨‍🔧 Usta javobi:\n{msg.text}", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    bot.send_message(msg.chat.id, "✅ Javob mijozga yuborildi.")
+
 @bot.message_handler(func=lambda m: True)
 def kodlar(msg):
-    kk = re.findall(KOD_RE, (msg.text or "").upper())
-    if not kk:
-        return bot.send_message(msg.chat.id, "Kodni P0301 ko'rinishida yuboring yoki ilovani oching.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
-    bot.send_message(msg.chat.id, "\n\n".join(hisobot(k) for k in kk) + jami_narx(kk) +
-                     "\n\nAniq tashxis uchun diagnostikaga yoziling (ilovada «Navbat»).", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    t = (msg.text or "").strip()
+    kk = re.findall(KOD_RE, t.upper())
+    if kk:
+        return bot.send_message(msg.chat.id, "\n\n".join(hisobot(k) for k in kk) + jami_narx(kk) +
+                         "\n\nAniq tashxis uchun diagnostikaga yoziling (ilovada «Navbat»).", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    raqamlar = re.findall(r"\b\d{1,3}\b", t)
+    if raqamlar and len(re.sub(r"[\d\s,;.]", "", t)) == 0:
+        return bot.send_message(msg.chat.id, "\n\n".join(tablo(k) for k in raqamlar) +
+                         "\n\nℹ️ Bu raqamlar Chevrolet (Cobalt, Onix, Tracker, Spin) tablosida chiqadi.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    if ustaga_savol(msg.chat.id, msg.from_user.first_name, t):
+        bot.send_message(msg.chat.id, "📨 Savolingiz ustaga yuborildi, javob shu yerga keladi.\n\nMaslahat: tablodagi raqamni (masalan 79) yoki skaner kodini (P0301) yuborsangiz, darhol javob olasiz.")
+    else:
+        bot.send_message(msg.chat.id, "Tablodagi raqamni (masalan 79) yoki skaner kodini (P0301) yuboring yoki ilovani oching.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
 
 def admin_xabar(matn):
     for a in ADMINS:

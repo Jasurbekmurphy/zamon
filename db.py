@@ -42,6 +42,7 @@ def init():
         CREATE TABLE IF NOT EXISTS eslatmalar(id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER, tur TEXT, sana TEXT, izoh TEXT, yuborildi INTEGER DEFAULT 0, yaratildi TEXT);
         CREATE TABLE IF NOT EXISTS xizmat_tarixi(id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER, tur TEXT, sana TEXT, km INTEGER, izoh TEXT);
         CREATE TABLE IF NOT EXISTS rasmlar(id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER, fayl TEXT, izoh TEXT, yaratildi TEXT);
+        CREATE TABLE IF NOT EXISTS savollar(id INTEGER PRIMARY KEY AUTOINCREMENT, admin_chat INTEGER, admin_msg INTEGER, mijoz_chat INTEGER, matn TEXT, yaratildi TEXT);
         CREATE TABLE IF NOT EXISTS hisobotlar(id INTEGER PRIMARY KEY AUTOINCREMENT, chat_id INTEGER, mashina TEXT, kodlar TEXT, usta TEXT, yaratildi TEXT);
         """)
         cols = [r[1] for r in c.execute("PRAGMA table_info(mijozlar)")]
@@ -144,6 +145,15 @@ def holat(chat_id):
         matn = "almashtirish vaqti keldi" if h == "qizil" else "qoldi: " + " yoki ".join(qoldi)
         out.append({"tur": tur, "nomi": nom, "holat": h, "foiz": min(100, round(ulush * 100)), "matn": matn, "oxirgi": r["sana"]})
     return out
+
+def savol_qosh(admin_chat, admin_msg, mijoz_chat, matn):
+    with con() as c:
+        c.execute("INSERT INTO savollar(admin_chat,admin_msg,mijoz_chat,matn,yaratildi) VALUES(?,?,?,?,?)", (admin_chat, admin_msg, mijoz_chat, matn, now()))
+
+def savol_egasi(admin_chat, admin_msg):
+    with con() as c:
+        r = c.execute("SELECT mijoz_chat FROM savollar WHERE admin_chat=? AND admin_msg=?", (admin_chat, admin_msg)).fetchone()
+        return r[0] if r else None
 
 def rasm_qosh(chat_id, fayl, izoh=""):
     with con() as c:

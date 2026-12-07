@@ -63,7 +63,7 @@ nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--navy);fo
   <div class="card" id="carHome" onclick="go('mashina')" style="cursor:pointer"></div>
   <div class="card" id="healthMini" onclick="go('mashina')" style="cursor:pointer"></div>
   <div class="grid2">
-    <button class="qa" onclick="go('tek')"><div class="ic" style="background:#E8EEF8">🔎</div><b>Uyda tekshirish</b><span>kod va panel chiroqlari</span></button>
+    <button class="qa" onclick="go('tek')"><div class="ic" style="background:#E8EEF8">🔎</div><b>Uyda tekshirish</b><span>tablo raqami, belgi, chiroq</span></button>
     <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#FFF3D6">📅</div><b>Navbat va narx</b><span>kun, soat, kalkulyator</span></button>
     <button class="qa" onclick="go('mashina');setTimeout(()=>$('rasmCard').scrollIntoView({behavior:'smooth'}),100)"><div class="ic" style="background:#E3F2EA">📷</div><b>Rasm yuborish</b><span>ustaga nosozlik rasmi</span></button>
     <button class="qa" onclick="go('savol')"><div class="ic" style="background:#FDE8E8">❓</div><b>Savol-javob</b><span>ko'p so'raladiganlar</span></button>
@@ -73,16 +73,31 @@ nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--navy);fo
 
 <!-- ===== TEKSHIRISH ===== -->
 <section class="tab" id="t-tek">
-  <div class="seg" id="segTek"><button class="on" onclick="segT(0)">Xato kodi</button><button onclick="segT(1)">Panel chiroqlari</button></div>
+  <div class="seg" id="segTek"><button class="on" onclick="segT(0)">Tablo raqami</button><button onclick="segT(1)">Belgi</button><button onclick="segT(2)">Chiroq</button><button onclick="segT(3)">OBD kod</button></div>
   <div id="tek0">
-    <div class="card"><h3>🔎 Nosozlikni uyda bilish</h3>
-      <div class="mut" style="margin-bottom:8px">Skaner yoki OBD adapter ko'rsatgan kodni yozing (bir nechtasini bo'sh joy bilan)</div>
+    <div class="card"><h3>📟 Tablodagi raqam nimani bildiradi?</h3>
+      <div class="mut" style="margin-bottom:8px">Skaner kerak emas: tablo (spidometr) ekranida chiqqan raqamni yozing. Chevrolet Cobalt, Onix, Tracker, Spin uchun.</div>
+      <input id="tabIn" inputmode="numeric" placeholder="masalan: 79 yoki 174">
+      <div class="chips"><button class="chip" onclick="tabQ('79')">79</button><button class="chip" onclick="tabQ('82')">82</button><button class="chip" onclick="tabQ('84')">84</button><button class="chip" onclick="tabQ('89')">89</button><button class="chip" onclick="tabQ('174')">174</button><button class="chip" onclick="tabQ('16')">16</button></div>
+      <button class="btn" onclick="tabTek()">Tekshirish</button></div>
+    <div id="tabNat"></div>
+    <div class="card"><h3>Barcha tablo kodlari</h3><input id="tabF" placeholder="Qidirish: chiroq, moy, akkumulyator..." oninput="tabRoyxat()"><div id="tabAll" style="margin-top:6px"></div></div>
+  </div>
+  <div id="tek1" style="display:none">
+    <div class="card"><h3>🩺 Nima bo'lyapti?</h3><div class="mut" style="margin-bottom:8px">Belgini tanlang — ehtimoliy sabab, nima qilish va taxminiy narx chiqadi.</div>
+      <input id="belF" placeholder="Qidirish: titraydi, tutun, tormoz..." oninput="belRoyxat()"></div>
+    <div id="belList"></div>
+  </div>
+  <div id="tek2" style="display:none"><div class="card"><h3>🚨 Paneldagi chiroq nimani bildiradi?</h3><div class="mut" style="margin-bottom:4px">Qizil — darhol to'xtang. Sariq — tez orada tekshirtiring.</div><div id="lamps"></div></div></div>
+  <div id="tek3" style="display:none">
+    <div class="card"><h3>🔎 Skaner / OBD adapter kodi</h3>
+      <div class="mut" style="margin-bottom:8px">OBD adapter (ELM327) yoki servis skaneri ko'rsatgan kodni yozing</div>
       <input id="kodIn" placeholder="masalan: P0301 P0171" autocapitalize="characters">
       <div class="chips"><button class="chip" onclick="kodQ('P0301')">P0301</button><button class="chip" onclick="kodQ('P0171')">P0171</button><button class="chip" onclick="kodQ('P0420')">P0420</button><button class="chip" onclick="kodQ('P0335')">P0335</button></div>
       <button class="btn" onclick="tekshir()">Tekshirish</button></div>
     <div id="natija"></div>
   </div>
-  <div id="tek1" style="display:none"><div class="card"><h3>🚨 Paneldagi chiroq nimani bildiradi?</h3><div class="mut" style="margin-bottom:4px">Qizil — darhol to'xtang. Sariq — tez orada tekshirtiring.</div><div id="lamps"></div></div></div>
+  <button class="btn ln" onclick="go('savol');setTimeout(()=>$('ustaCard').scrollIntoView({behavior:'smooth'}),100)">Topa olmadingizmi? Ustaga yozing</button>
 </section>
 
 <!-- ===== NAVBAT ===== -->
@@ -116,13 +131,16 @@ nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--navy);fo
 
 <!-- ===== SAVOL-JAVOB ===== -->
 <section class="tab" id="t-savol">
+  <div class="card" id="ustaCard"><h3>👨‍🔧 Ustaga yozish</h3><div class="mut" style="margin-bottom:8px">Muammoni o'z so'zingiz bilan yozing — usta javobi Telegramga keladi.</div>
+    <textarea id="savolIn" rows="3" placeholder="Masalan: Cobalt, sovuqda o't olishi qiyin, 3-4 marta buraman"></textarea>
+    <button class="btn am" onclick="savolYubor()">Yuborish</button></div>
   <div class="card"><h3>❓ Ko'p beriladigan savollar</h3><div id="faq"></div></div>
   <div class="card"><h3>💡 Foydali maslahatlar</h3><div id="tips"></div></div>
   <div class="card"><h3>📍 Aloqa</h3>
     <div class="li"><div class="ic" style="background:#E8EEF8">📍</div><div><b>Manzil</b><div class="mut">Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy</div></div></div>
     <div class="li"><div class="ic" style="background:#FFF3D6">🕘</div><div><b>Ish vaqti</b><div class="mut">Servis 9:00–18:00 · Avtomoyka 24/7</div></div></div>
     <div class="li"><div class="ic" style="background:#E3F2EA">💳</div><div><b>To'lov</b><div class="mut">Naqd, Click, Payme, karta</div></div></div>
-    <button class="btn ln" onclick="savolYoz()">Ustaga savol yozish</button></div>
+    </div>
 </section>
 
 <!-- ===== USTA (ADMIN) ===== -->
@@ -175,6 +193,8 @@ const LAMPS = [
  ['sariq','⛽','Yonilg\'i kam','Yonilg\'i 50–60 km ga yetadi. Yaqin shoxobchada to\'ldiring.'],
  ['sariq','🛞','Rul kuchaytirgich (EPS)','Rul og\'irlashishi mumkin. Akkumulyator va EPS ni tekshirtiring.']];
 const FAQ = __FAQ__;
+const TABLO = __TABLO__;
+const BELGI = __BELGI__;
 const TIPS = [['❄️','Qishga tayyorlash','Antifriz (-35°C), akkumulyator sig\'imi, qishki shina va oyna suyuqligi — noyabrgacha tekshiring.'],
  ['🛣','Uzoq yo\'l oldidan','Moy, tormoz, shina bosimi, chiroqlar va zaxira g\'ildirakni tekshiring. Bepul ko\'rik uchun navbatga yoziling.'],
  ['⛽','Yonilg\'ini tejash','Shina bosimi to\'g\'ri bo\'lsa — 3–5% tejaladi. Havo filtrini o\'z vaqtida almashtiring.'],
@@ -249,7 +269,18 @@ async function rasmYubor() {
   const fd = new FormData(); fd.append('rasm', f); fd.append('izoh', $('rIzoh').value);
   try { await api('/api/rasm', null, fd); $('rFile').value = ''; $('rIzoh').value = ''; toast('✅ Rasm ustaga yuborildi'); yukla(); } catch (e) { toast('❗ ' + e.message); }
 }
-function segT(i) { document.querySelectorAll('#segTek button').forEach((b, j) => b.classList.toggle('on', i === j)); $('tek0').style.display = i ? 'none' : 'block'; $('tek1').style.display = i ? 'block' : 'none'; }
+function segT(i) { document.querySelectorAll('#segTek button').forEach((b, j) => b.classList.toggle('on', i === j)); [0,1,2,3].forEach(j => $('tek'+j).style.display = i === j ? 'block' : 'none'); }
+const XK = {past:'', "o'rtacha":'ortacha', yuqori:'yuqori'};
+function tabKarta(k) { const r = TABLO[k]; if (!r) return `<div class="card res"><b>Kod ${k}</b><div class="kv">Bazada yo'q. Pastdagi tugma orqali ustaga yozing.</div></div>`;
+  return `<div class="card res ${XK[r[1]]}"><div class="row sp"><b style="font-size:16px">📟 ${k}</b><span class="badge ${XK[r[1]]}">${XN[r[1]]}</span></div><div class="kv" style="font-weight:600">${r[0]}</div><div class="kv"><b>Nima qilish:</b> ${r[2]}</div></div>`; }
+function tabQ(k) { $('tabIn').value = k; tabTek(); }
+function tabTek() { const kk = $('tabIn').value.split(/[^0-9]+/).filter(Boolean); $('tabNat').innerHTML = kk.map(tabKarta).join('') + (kk.length ? `<button class="btn am" onclick="sel.xiz.add('diag');svRender();go('navbat')">Diagnostikaga yozilish</button><div style="height:12px"></div>` : ''); }
+function tabRoyxat() { const q = ($('tabF').value || '').toLowerCase();
+  $('tabAll').innerHTML = Object.entries(TABLO).filter(([k, r]) => !q || k.includes(q) || r[0].toLowerCase().includes(q)).map(([k, r]) => `<div class="li" onclick="tabQ('${k}');window.scrollTo(0,0)" style="cursor:pointer"><div class="ic" style="background:${r[1]==='yuqori'?'#FDE8E8':r[1]==='past'?'#E3F2EA':'#FFF3D6'};font-size:13px;font-weight:800">${k}</div><div class="kv" style="margin:0">${r[0]}</div></div>`).join(''); }
+function belRoyxat() { const q = ($('belF').value || '').toLowerCase();
+  $('belList').innerHTML = BELGI.filter(b => !q || (b[0] + ' ' + b[1]).toLowerCase().includes(q)).map((b, i) => `<div class="card res ${XK[b[3]]}"><div class="faq" onclick="this.classList.toggle('on')" style="padding:0"><b>${b[0]}<span>＋</span></b><p><span class="badge ${XK[b[3]]}">${XN[b[3]]}</span><br><b style="display:inline;color:var(--navy)">Ehtimoliy sabab:</b> ${b[1]}<br><b style="display:inline;color:var(--navy)">Nima qilish:</b> ${b[2]}<br><span class="price" style="display:block">≈ ${som(b[4])} – ${som(b[5])}</span><button class="btn ln" style="margin-top:8px;padding:9px" onclick="event.stopPropagation();sel.xiz.add('${b[6]}');svRender();go('navbat')">Navbatga yozilish</button></p></div></div>`).join(''); }
+async function savolYubor() { const m = $('savolIn').value.trim(); if (!m) return toast('Savolni yozing');
+  try { await api('/api/savol', {matn: m}); $('savolIn').value = ''; toast('📨 Ustaga yuborildi, javob Telegramga keladi'); } catch (e) { toast('❗ ' + e.message); } }
 function kodQ(k) { $('kodIn').value = k; tekshir(); }
 async function tekshir() {
   const kk = $('kodIn').value.toUpperCase().replace(/,/g,' ').split(/\s+/).filter(Boolean); if (!kk.length) return;
@@ -282,7 +313,6 @@ async function yozil() {
   try { await api('/api/navbat', {xizmatlar:[...sel.xiz], sana:sel.sana, vaqt:sel.vaqt, izoh:$('nIzoh').value, model:m.model, mashina:m.mashina, telefon:m.telefon});
     toast('✅ Navbatga yozildingiz! Tasdiq Telegramga keldi.'); yukla(); go('bosh'); } catch (e) { toast('❗ ' + e.message); }
 }
-function savolYoz() { if (TG) TG.close(); }
 async function admin() {
   const nn = await api('/api/admin/navbatlar'), bugun = new Date().toISOString().slice(0,10);
   const b = nn.filter(n => n.sana === bugun).length; $('sBugun').textContent = b; $('sHafta').textContent = nn.length; $('sBand').textContent = Math.round(b / 9 * 100) + '%';
@@ -298,10 +328,12 @@ async function aEslatma() { try { const r = await api('/api/admin/eslatma', {qid
 $('lamps').innerHTML = LAMPS.map(l => `<div class="li"><div class="lamp" style="background:${l[0]==='qizil'?'var(--r)':'var(--y)'};font-size:${l[1].length>2?'11px':'18px'}">${l[1]}</div><div><b style="font-size:14px">${l[2]}</b><div class="kv" style="margin-top:2px">${l[3]}</div></div></div>`).join('');
 $('faq').innerHTML = FAQ.map(f => `<div class="faq" onclick="this.classList.toggle('on')"><b>${f[0]}<span>＋</span></b><p>${f[1]}</p></div>`).join('');
 $('tips').innerHTML = TIPS.map(t => `<div class="li"><div class="ic" style="background:#E8EEF8">${t[0]}</div><div><b style="font-size:14px">${t[1]}</b><div class="kv" style="margin-top:2px">${t[2]}</div></div></div>`).join('');
-svRender(); kunlar(); xRender(); yukla().then(() => {
+svRender(); kunlar(); xRender(); tabRoyxat(); belRoyxat(); yukla().then(() => {
   if (P.get('tab')) go(P.get('tab'));
-  if (P.get('kod')) kodQ(P.get('kod'));
-  if (P.get('lamp')) segT(1);
+  if (P.get('kod')) { segT(3); kodQ(P.get('kod')); }
+  if (P.get('lamp')) segT(2);
+  if (P.get('seg_t')) segT(+P.get('seg_t'));
+  if (P.get('tablo')) tabQ(P.get('tablo'));
   if (P.get('faq')) document.querySelectorAll('.faq')[0].classList.add('on');
   if (P.get('tab')==='navbat') { sel.xiz = new Set(['diag','razval','balans']); svRender(); }
   if (P.get('seg')) { seg(+P.get('seg')); if (P.get('seg')==='2') { $('xQ').value='60 A 123 BC'; $('xKm').value='86400'; xTur = new Set(['moy','havo']); xRender(); $('xI').value='5W-30, Mann filtri'; } }

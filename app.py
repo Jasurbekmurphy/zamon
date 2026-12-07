@@ -5,7 +5,7 @@ from urllib.parse import parse_qsl
 import telebot
 from flask import Flask, request, abort, jsonify, send_from_directory
 import db
-from bot import bot, TOKEN, BASE, ADMINS, hisobot, jami_narx, ilova_tugmasi, admin_xabar, som
+from bot import bot, TOKEN, BASE, ADMINS, hisobot, jami_narx, ilova_tugmasi, admin_xabar, som, ustaga_savol
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
@@ -78,6 +78,16 @@ def profil():
     u = foydalanuvchi(); d = request.json or {}
     km = "".join(ch for ch in str(d.get("km") or "") if ch.isdigit())
     db.mijoz_saqla(u["id"], mashina=d.get("mashina"), model=d.get("model"), telefon=d.get("telefon"), yil=d.get("yil"), km=int(km) if km else None)
+    return jsonify(ok=True)
+
+@app.route("/api/savol", methods=["POST"])
+def savol():
+    u = foydalanuvchi(); d = request.json or {}
+    matn = (d.get("matn") or "").strip()
+    if not matn:
+        return jsonify(ok=False, xato="Savolni yozing"), 400
+    if not ustaga_savol(u["id"], u.get("first_name"), matn):
+        return jsonify(ok=False, xato="Hozircha usta ulanmagan"), 503
     return jsonify(ok=True)
 
 @app.route("/api/rasm", methods=["POST"])
