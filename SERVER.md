@@ -1,6 +1,14 @@
 # O'z serverga joylash (Ubuntu) — bot + Mini App
 
-Telegram Mini App faqat **HTTPS** manzilda ochiladi. Kerak: server (Ubuntu 22/24), unga yo'naltirilgan domen (masalan `zamon.uz` yoki `bot.texnikum.uz`).
+Telegram Mini App faqat **HTTPS** manzilda ochiladi. Domen bo'lmasa, `deploy.sh` bepul manzil beradi: `zamon.<IP-chiziqcha bilan>.sslip.io` (masalan `zamon.13-140-188-11.sslip.io`).
+Skript boshqa loyihalarga tegmaydi: bo'sh ichki portni o'zi topadi (8710 dan), nginx'ga faqat o'z manzili uchun alohida sozlama qo'shadi.
+
+**Eng oson yo'l:**
+```
+curl -O https://raw.githubusercontent.com/Jasurbekmurphy/zamon/main/deploy.sh
+sudo bash deploy.sh
+```
+Quyida — qo'lda bajarish uchun batafsil qadamlar.
 
 ## 1. O'rnatish
 ```bash

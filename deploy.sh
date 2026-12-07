@@ -11,14 +11,29 @@ if [ -f $DIR/.env ]; then
   set -a; . $DIR/.env; set +a
   DOMEN=${WEBAPP_URL#https://}; DOMEN=${DOMEN%/app}
 else
-  read -rp "Domen (masalan bot.zamon.uz): " DOMEN
+  IP=$(curl -s4 https://api.ipify.org || hostname -I | awk '{print $1}')
+  DEF="zamon.${IP//./-}.sslip.io"
+  echo "Domen bo'lmasa Enter bosing — bepul manzil ishlatiladi: $DEF"
+  read -rp "Domen [$DEF]: " DOMEN; DOMEN=${DOMEN:-$DEF}
   read -rsp "Bot tokeni (BotFather'dan, ekranda ko'rinmaydi): " BOT_TOKEN; echo
   read -rp "Admin Telegram ID lari (vergul bilan, bilmasangiz bo'sh qoldiring): " ADMIN_IDS
+fi
+# bo'sh portni topish (boshqa loyihalarga tegmaslik uchun)
+if [ -z "$ZAMON_PORT" ]; then
+  ZAMON_PORT=8710
+  while ss -ltn | awk '{print $4}' | grep -qE "[:.]$ZAMON_PORT$"; do ZAMON_PORT=$((ZAMON_PORT+1)); done
+fi
+echo "Ichki port: $ZAMON_PORT,  manzil: https://$DOMEN"
+# 80-portni nginx'dan boshqa dastur egallaganmi?
+if ss -ltnp | grep -E ':80 ' | grep -vq nginx; then
+  echo "!!! 80-port nginx emas, boshqa dastur bilan band:"; ss -ltnp | grep -E ':80 '
+  echo "Bu holatni Claude'ga ko'rsating — sozlamani moslab beradi."; exit 1
 fi
 
 echo ">>> 1/7 Kerakli dasturlar"
 apt-get update -qq
-apt-get install -y -qq python3-venv python3-pip nginx certbot python3-certbot-nginx git curl >/dev/null
+apt-get install -y -qq python3-venv python3-pip certbot python3-certbot-nginx git curl >/dev/null
+command -v nginx >/dev/null || apt-get install -y -qq nginx >/dev/null
 
 echo ">>> 2/7 Dastur kodi"
 if [ -d $DIR/.git ]; then git -C $DIR pull -q; else git clone -q https://github.com/Jasurbekmurphy/zamon.git $DIR; fi
@@ -32,6 +47,7 @@ cat > $DIR/.env <<ENV
 BOT_TOKEN=$BOT_TOKEN
 WEBAPP_URL=https://$DOMEN/app
 ADMIN_IDS=$ADMIN_IDS
+ZAMON_PORT=$ZAMON_PORT
 ENV
 chmod 600 $DIR/.env
 
@@ -43,7 +59,7 @@ After=network.target
 [Service]
 WorkingDirectory=$DIR
 EnvironmentFile=$DIR/.env
-ExecStart=$DIR/venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 app:app
+ExecStart=$DIR/venv/bin/gunicorn -w 2 -b 127.0.0.1:${ZAMON_PORT} app:app
 Restart=always
 [Install]
 WantedBy=multi-user.target
@@ -58,14 +74,15 @@ server {
     listen 80;
     server_name $DOMEN;
     location / {
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://127.0.0.1:$ZAMON_PORT;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-Proto \$scheme;
     }
 }
 NGX
 ln -sf /etc/nginx/sites-available/zamon /etc/nginx/sites-enabled/zamon
-nginx -t && systemctl reload nginx
+nginx -t || { echo "!!! nginx sozlamasida xato — boshqa loyihalarni buzmaslik uchun to'xtatildi"; rm -f /etc/nginx/sites-enabled/zamon; exit 1; }
+systemctl reload nginx
 certbot --nginx -d "$DOMEN" --non-interactive --agree-tos --register-unsafely-without-email --redirect || {
   echo "!!! HTTPS sertifikat olinmadi. Domen shu serverga yo'naltirilganini (DNS A yozuvi) va 80/443 portlar ochiqligini tekshiring, keyin skriptni qayta ishga tushiring."; exit 1; }
 
