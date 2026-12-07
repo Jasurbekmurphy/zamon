@@ -68,6 +68,7 @@ def start(msg):
 def myid(msg):
     bot.send_message(msg.chat.id, f"Sizning Telegram ID: {msg.from_user.id}")
 
+@bot.message_handler(commands=["yordam"])
 @bot.message_handler(func=lambda m: m.text == "ℹ️ Yordam")
 def yordam(msg):
     t = (f"Bazada {len(BASE)} ta kod bor. Kodni yuboring: P0420\n"

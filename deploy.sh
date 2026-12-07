@@ -75,6 +75,21 @@ curl -s "https://api.telegram.org/bot$BOT_TOKEN/setWebhook" -d "url=https://$DOM
 curl -s "https://api.telegram.org/bot$BOT_TOKEN/setChatMenuButton" -H "Content-Type: application/json" \
   -d "{\"menu_button\":{\"type\":\"web_app\",\"text\":\"Ilova\",\"web_app\":{\"url\":\"https://$DOMEN/app\"}}}" ; echo
 
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyName" --data-urlencode "name=Zamon Avtoservis" ; echo
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyShortDescription" --data-urlencode "short_description=Avto diagnostika: kod yuboring — nosozlik, xavf va narxni o'zbek tilida bilasiz. Navbat va eslatmalar. Paxtaobod." ; echo
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyDescription" --data-urlencode "description=«Zamon Avtoservis» — Paxtaobod tumani 2-son texnikumi huzuridagi avtoservis.
+
+🔎 Skaner ko'rsatgan kodni yuboring (masalan P0301) — nima buzilgani, xavfi va taxminiy narxini o'zbek tilida aytamiz.
+📅 Ilovada navbatga yoziling, narxni oldindan hisoblang.
+🔔 Moy almashtirish va keyingi tashrif eslatmalari.
+
+Xizmatlar: kompyuter diagnostikasi, 3D razval, balans, elektromobil diagnostikasi, avtomoyka.
+📍 Shovruq MFY, Chamanzor ko'chasi, 70-uy." ; echo
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d '{"commands":[{"command":"start","description":"Boshlash"},{"command":"yordam","description":"Yordam va manzil"},{"command":"id","description":"Telegram ID ni bilish"}]}' ; echo
+if [ -n "$ADMIN_IDS" ]; then for A in ${ADMIN_IDS//,/ }; do
+curl -s "https://api.telegram.org/bot$BOT_TOKEN/setMyCommands" -H "Content-Type: application/json" -d "{\"scope\":{\"type\":\"chat\",\"chat_id\":$A},\"commands\":[{\"command\":\"bugun\",\"description\":\"Bugungi navbatlar\"},{\"command\":\"hisobot\",\"description\":\"Mijozga hisobot: tel P0301\"},{\"command\":\"keyingi\",\"description\":\"Keyingi kelish: tel sana izoh\"},{\"command\":\"moy\",\"description\":\"Moy eslatmasi: tel kun\"},{\"command\":\"yordam\",\"description\":\"Yordam\"}]}" >/dev/null
+done; fi
+
 echo ">>> 7/7 Har kungi eslatmalar (9:00)"
 ( crontab -l 2>/dev/null | grep -v 'zamon && ' ; echo "0 9 * * * cd $DIR && set -a && . ./.env && set +a && venv/bin/python eslatma.py >> $DIR/eslatma.log 2>&1" ) | crontab -
 
