@@ -1,7 +1,7 @@
 # Zamon Avtoservis — diagnostika boti
 
 «Zamon Avtoservis» MChJ (Paxtaobod tumani 2-son texnikumi huzuridagi spin-off korxona) uchun Telegram-bot.
-Skaner ko'rsatgan OBD-II nosozlik kodini mijozga o'zbek tilida tushuntiradi: nima buzilgan, xavf darajasi, tavsiya va taxminiy narx. Navbatga yozilish ham bor.
+Skaner ko'rsatgan OBD-II nosozlik kodini mijozga o'zbek tilida tushuntiradi: nima buzilgan, xavf darajasi, tavsiya va taxminiy narx. Telegram ichida ochiladigan ilova (Mini App): uyda nosozlikni tekshirish, onlayn navbat, narx kalkulyatori, eslatmalar; usta paneli: hisobot yuborish, keyingi kelish va moy eslatmasini belgilash.
 
 ## Fayllar
 | Fayl | Vazifasi |
@@ -11,7 +11,11 @@ Skaner ko'rsatgan OBD-II nosozlik kodini mijozga o'zbek tilida tushuntiradi: nim
 | `requirements.txt` | kerakli kutubxona |
 | `Procfile` | serverda ishga tushirish buyrug'i |
 | `KORSATMA.md` | to'liq qo'llanma |
-| `flask_app.py`, `SERVER.md` | serverda (webhook) ishlatish va joylash qo'llanmasi |
+| `app.py` | server: Mini App, API, bot webhook |
+| `db.py` | ma'lumotlar bazasi (SQLite) |
+| `webapp/` | Telegram Mini App (ilova) |
+| `eslatma.py` | har kungi eslatmalar (cron) |
+| `SERVER.md` | o'z serverga joylash qo'llanmasi |
 
 ## Ishga tushirish
 ```

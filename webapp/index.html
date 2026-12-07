@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Zamon Avtoservis</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--navy:#1F3864;--blue:#1F4E9A;--amber:#E89B00;--bg:#F3F6FB;--card:#fff;--ink:#14213D;--mut:#6B778C;--line:#E3E8F0;--g:#2E8B57;--y:#E0A100;--r:#D64545}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:78px}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:18px 16px 22px;border-radius:0 0 22px 22px}
+header .t{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--amber);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:19px}
+header h1{font-size:17px}header p{font-size:12.5px;opacity:.8}
+.wrap{padding:14px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.card h3{font-size:15px;margin-bottom:8px;color:var(--navy)}
+.car{display:flex;justify-content:space-between;align-items:center;margin-top:-28px;position:relative}
+.plate{border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px;letter-spacing:.5px;background:#fff}
+.mut{color:var(--mut);font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(20,33,61,.06);border:0;text-align:left;cursor:pointer}
+.qa b{display:block;font-size:14px;color:var(--navy);margin-top:6px}.qa span{font-size:12px;color:var(--mut)}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--amber);border-radius:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--blue)}
+.btn{width:100%;padding:13px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.am{background:var(--amber);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{padding:5px 10px;border-radius:20px;background:#E8EEF8;color:var(--blue);font-size:12.5px;font-weight:600;border:0;cursor:pointer}
+.res{border-left:4px solid var(--g);padding:12px}.res.yuqori{border-color:var(--r)}.res.ortacha{border-color:var(--y)}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:700;color:#fff;background:var(--g)}.badge.yuqori{background:var(--r)}.badge.ortacha{background:var(--y)}
+.kv{font-size:13px;margin-top:5px;line-height:1.4}.kv b{color:var(--navy)}
+.price{font-weight:800;color:var(--navy);font-size:15px;margin-top:6px}
+.sv{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.sv:last-child{border:0}
+.sv label{display:flex;gap:10px;align-items:center;font-size:14px}.sv input{width:20px;height:20px;accent-color:var(--navy)}
+.days{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.day{min-width:52px;padding:8px 0;text-align:center;border-radius:12px;background:#fff;border:1.5px solid var(--line);cursor:pointer}
+.day b{display:block;font-size:17px}.day span{font-size:11px;color:var(--mut)}.day.on{background:var(--navy);color:#fff;border-color:var(--navy)}.day.on span{color:#cfd8ea}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tm{padding:9px 0;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+.tm.on{background:var(--amber);border-color:var(--amber);color:var(--navy)}.tm.band{background:#EEF1F5;color:#B4BCC8;text-decoration:line-through;cursor:default}
+.total{display:flex;justify-content:space-between;align-items:center;background:#FFF3D6;border-radius:12px;padding:11px 13px;margin-top:10px;font-weight:700}
+.li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid var(--line);padding:6px 4px 10px}
+nav button{flex:1;border:0;background:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--navy);font-weight:700}
+.tab{display:none}.tab.on{display:block}
+.toast{position:fixed;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;text-align:center;display:none;z-index:9}
+.seg{display:flex;background:#E8EEF8;border-radius:11px;padding:3px;margin-bottom:10px}.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;color:var(--blue);cursor:pointer}.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat div{background:#fff;border-radius:12px;padding:10px;text-align:center}.stat b{font-size:20px;color:var(--navy);display:block}.stat span{font-size:11px;color:var(--mut)}
+</style></head><body>
+<header><div class="t"><div class="logo">Z</div><div><h1>Zamon Avtoservis</h1><p id="hello">Paxtaobod · diagnostika va servis</p></div></div></header>
+
+<div class="wrap">
+<!-- BOSH -->
+<section class="tab on" id="t-bosh">
+  <div class="card car"><div><div class="mut">Mening mashinam</div><b id="carModel" style="font-size:16px">—</b></div><div class="plate" id="carPlate">—</div></div>
+  <div class="card" id="moyCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🛢 Moy almashtirish</h3><span class="mut" id="moyKun"></span></div>
+    <div class="bar"><i id="moyBar" style="width:0"></i></div><div class="mut" id="moySana">Eslatma belgilanmagan</div></div>
+  <div class="grid2">
+    <button class="qa" onclick="go('tek')"><div class="ic" style="background:#E8EEF8">🔎</div><b>Uyda tekshirish</b><span>kod bo'yicha nosozlik</span></button>
+    <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#FFF3D6">📅</div><b>Navbatga yozilish</b><span>kun va soatni tanlang</span></button>
+    <button class="qa" onclick="go('navbat')"><div class="ic" style="background:#E3F2EA">💰</div><b>Narx hisobi</b><span>taxminiy kalkulyator</span></button>
+    <button class="qa" onclick="go('tarix')"><div class="ic" style="background:#FDE8E8">🔔</div><b>Eslatmalar</b><span>tarix va keyingi tashrif</span></button>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Yaqin tashriflar</h3><div id="yaqin" class="mut">Hozircha yo'q</div></div>
+</section>
+
+<!-- TEKSHIRISH -->
+<section class="tab" id="t-tek">
+  <div class="card"><h3>🔎 Nosozlikni uyda bilish</h3>
+    <div class="mut" style="margin-bottom:8px">Skaner yoki panel ko'rsatgan kodni yozing (bir nechtasini bo'sh joy bilan)</div>
+    <input id="kodIn" placeholder="masalan: P0301 P0171" autocapitalize="characters">
+    <div class="chips"><button class="chip" onclick="kodQ('P0301')">P0301</button><button class="chip" onclick="kodQ('P0171')">P0171</button><button class="chip" onclick="kodQ('P0420')">P0420</button><button class="chip" onclick="kodQ('P0335')">P0335</button></div>
+    <button class="btn" onclick="tekshir()">Tekshirish</button></div>
+  <div id="natija"></div>
+</section>
+
+<!-- NAVBAT -->
+<section class="tab" id="t-navbat">
+  <div class="card"><h3>1. Xizmatlar va taxminiy narx</h3><div id="svList"></div>
+    <div class="total"><span>Taxminiy jami</span><span id="jami">0 so'm</span></div></div>
+  <div class="card"><h3>2. Kun</h3><div class="days" id="days"></div></div>
+  <div class="card"><h3>3. Vaqt</h3><div class="times" id="times"></div></div>
+  <div class="card"><h3>4. Mashina</h3><div class="grid2"><input id="fModel" placeholder="Model (Cobalt)"><input id="fPlate" placeholder="Raqam (60 A 123 BC)"></div>
+    <input id="fTel" placeholder="Telefon" style="margin-top:8px"><button class="btn am" onclick="yozil()">Navbatga yozilish</button></div>
+</section>
+
+<!-- TARIX -->
+<section class="tab" id="t-tarix">
+  <div class="card"><h3>🔔 Eslatmalar</h3><div id="eslList" class="mut">Yo'q</div></div>
+  <div class="card"><h3>📋 Diagnostika tarixi</h3><div id="hisList" class="mut">Yo'q</div></div>
+</section>
+
+<!-- ADMIN -->
+<section class="tab" id="t-admin">
+  <div class="stat"><div><b id="sBugun">0</b><span>bugun navbat</span></div><div><b id="sHafta">0</b><span>shu hafta</span></div><div><b id="sBand">0%</b><span>bandlik</span></div></div>
+  <div class="seg"><button class="on" onclick="seg(0)">Navbatlar</button><button onclick="seg(1)">Hisobot</button><button onclick="seg(2)">Eslatma</button></div>
+  <div id="a0" class="card"><h3>📅 Kelayotgan navbatlar</h3><div id="aNav" class="mut">Yo'q</div></div>
+  <div id="a1" class="card" style="display:none"><h3>📋 Mijozga hisobot yuborish</h3>
+    <input id="hQ" placeholder="Telefon yoki mashina raqami"><input id="hK" placeholder="Kodlar: P0301 P0171" style="margin-top:8px">
+    <button class="btn" onclick="aHisobot()">Hisobotni yuborish</button></div>
+  <div id="a2" class="card" style="display:none"><h3>🗓 Keyingi kelish / moy eslatmasi</h3>
+    <input id="eQ" placeholder="Telefon yoki mashina raqami">
+    <select id="eT" style="margin-top:8px"><option value="moy">Moy almashtirish</option><option value="tashrif">Keyingi tashrif</option><option value="razval">Razval tekshiruvi</option><option value="texxizmat">Texnik xizmat</option></select>
+    <input id="eS" type="date" style="margin-top:8px"><input id="eI" placeholder="Izoh (ixtiyoriy)" style="margin-top:8px">
+    <button class="btn am" onclick="aEslatma()">Belgilash va mijozga yuborish</button></div>
+</section>
+</div>
+
+<nav id="nav">
+  <button class="on" data-t="bosh" onclick="go('bosh')"><i>🏠</i>Bosh</button>
+  <button data-t="tek" onclick="go('tek')"><i>🔎</i>Tekshirish</button>
+  <button data-t="navbat" onclick="go('navbat')"><i>📅</i>Navbat</button>
+  <button data-t="tarix" onclick="go('tarix')"><i>🔔</i>Tarix</button>
+  <button data-t="admin" onclick="go('admin')" id="navAdmin" style="display:none"><i>👨‍🔧</i>Usta</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const TG = window.Telegram && Telegram.WebApp; const P = new URLSearchParams(location.search);
+const DEMO = P.get('demo') === '1' || !(TG && TG.initData);
+if (TG) { TG.ready(); TG.expand(); }
+const BAZA = {"P0300": {"tavsif": "Bir nechta silindrda o'z-o'zidan o't olish uzilishi", "sabab": "o't oldirish shamlari, katushka, forsunkalar, yonilg'i bosimi past, havo so'rilishi", "xavf": "yuqori", "tavsiya": "Uzoq yo'lga chiqmang. Shamlar va katushkalarni tekshirtiring", "narx_min": "80000", "narx_max": "400000"}, "P0301": {"tavsif": "1-silindrda o't olish uzilishi", "sabab": "1-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0302": {"tavsif": "2-silindrda o't olish uzilishi", "sabab": "2-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0303": {"tavsif": "3-silindrda o't olish uzilishi", "sabab": "3-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0304": {"tavsif": "4-silindrda o't olish uzilishi", "sabab": "4-silindr shami, katushkasi yoki forsunkasi", "xavf": "o'rtacha", "tavsiya": "1–2 kun ichida sham va katushkani tekshirtiring", "narx_min": "80000", "narx_max": "150000"}, "P0171": {"tavsif": "Yonilg'i aralashmasi juda suyuq (1-qator)", "sabab": "havo so'rilishi (vakuum shlang), havo filtri, MAF datchigi, yonilg'i bosimi", "xavf": "past", "tavsiya": "Havo filtri va vakuum shlanglarini tekshirtiring", "narx_min": "30000", "narx_max": "200000"}, "P0172": {"tavsif": "Yonilg'i aralashmasi juda quyuq (1-qator)", "sabab": "forsunka oqishi, havo filtri iflos, kislorod datchigi", "xavf": "o'rtacha", "tavsiya": "Yonilg'i sarfi oshadi, forsunkalarni tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0420": {"tavsif": "Katalizator samaradorligi past (1-qator)", "sabab": "katalizator eskirgan, kislorod datchigi nosoz", "xavf": "past", "tavsiya": "Shoshilinch emas, keyingi texnik xizmatda tekshirtiring", "narx_min": "100000", "narx_max": "1500000"}, "P0130": {"tavsif": "Kislorod datchigi (1-qator, 1-datchik) zanjiri nosoz", "sabab": "datchik yoki uning simlari", "xavf": "past", "tavsiya": "Datchik va ulagichni tekshirtiring", "narx_min": "80000", "narx_max": "350000"}, "P0135": {"tavsif": "Kislorod datchigi isitkichi nosoz (1-qator, 1-datchik)", "sabab": "datchik isitkichi, saqlagich yoki sim", "xavf": "past", "tavsiya": "Datchikni tekshirtiring, yonilg'i sarfi oshishi mumkin", "narx_min": "80000", "narx_max": "350000"}, "P0101": {"tavsif": "Havo sarfi datchigi (MAF) ko'rsatkichi noto'g'ri", "sabab": "MAF iflos yoki nosoz, havo so'rilishi", "xavf": "o'rtacha", "tavsiya": "MAF datchigini tozalatib, tekshirtiring", "narx_min": "50000", "narx_max": "400000"}, "P0102": {"tavsif": "Havo sarfi datchigi (MAF) signali past", "sabab": "MAF nosoz, ulagich yoki sim uzilgan", "xavf": "o'rtacha", "tavsiya": "Datchik va simlarni tekshirtiring", "narx_min": "50000", "narx_max": "400000"}, "P0115": {"tavsif": "Sovutish suyuqligi harorat datchigi zanjiri nosoz", "sabab": "datchik yoki sim", "xavf": "o'rtacha", "tavsiya": "Harorat ko'rsatkichini kuzating, datchikni tekshirtiring", "narx_min": "40000", "narx_max": "150000"}, "P0117": {"tavsif": "Sovutish suyuqligi harorat datchigi signali past", "sabab": "datchik yoki sim qisqa tutashuvi", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring", "narx_min": "40000", "narx_max": "150000"}, "P0118": {"tavsif": "Sovutish suyuqligi harorat datchigi signali yuqori", "sabab": "datchik yoki sim uzilgan", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, ventilyator ishlashini kuzating", "narx_min": "40000", "narx_max": "150000"}, "P0113": {"tavsif": "So'rilayotgan havo harorati datchigi signali yuqori", "sabab": "datchik yoki sim uzilgan", "xavf": "past", "tavsiya": "Datchik va ulagichni tekshirtiring", "narx_min": "30000", "narx_max": "120000"}, "P0122": {"tavsif": "Drossel holati datchigi signali past", "sabab": "datchik nosoz yoki sim", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, tortish kuchi kamayishi mumkin", "narx_min": "50000", "narx_max": "250000"}, "P0123": {"tavsif": "Drossel holati datchigi signali yuqori", "sabab": "datchik nosoz yoki sim", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0325": {"tavsif": "Detonatsiya datchigi zanjiri nosoz", "sabab": "datchik, sim yoki ulagich", "xavf": "o'rtacha", "tavsiya": "Datchikni tekshirtiring, sifatli yonilg'i quying", "narx_min": "60000", "narx_max": "200000"}, "P0335": {"tavsif": "Tirsakli val holati datchigi zanjiri nosoz", "sabab": "datchik, sim, shkiv", "xavf": "yuqori", "tavsiya": "Dvigatel to'satdan o'chishi mumkin. Tezda tekshirtiring", "narx_min": "80000", "narx_max": "250000"}, "P0340": {"tavsif": "Taqsimlash vali holati datchigi zanjiri nosoz", "sabab": "datchik yoki sim", "xavf": "yuqori", "tavsiya": "Dvigatel o't olmasligi mumkin. Tezda tekshirtiring", "narx_min": "80000", "narx_max": "250000"}, "P0401": {"tavsif": "EGR tizimida gaz oqimi yetarli emas", "sabab": "EGR klapani yoki kanallar kuyindi bilan to'lgan", "xavf": "past", "tavsiya": "EGR klapanini tozalatib, tekshirtiring", "narx_min": "100000", "narx_max": "400000"}, "P0442": {"tavsif": "Yonilg'i bug'lari tizimida kichik oqish", "sabab": "bak qopqog'i, shlanglar", "xavf": "past", "tavsiya": "Bak qopqog'ini tekshiring, keyin shlanglarni", "narx_min": "20000", "narx_max": "150000"}, "P0455": {"tavsif": "Yonilg'i bug'lari tizimida katta oqish", "sabab": "bak qopqog'i yo'q yoki shikastlangan, shlang uzilgan", "xavf": "past", "tavsiya": "Bak qopqog'ini tekshiring", "narx_min": "20000", "narx_max": "150000"}, "P0500": {"tavsif": "Tezlik datchigi nosoz", "sabab": "datchik yoki sim", "xavf": "o'rtacha", "tavsiya": "Spidometr ishlashini tekshiring, datchikni almashtiring", "narx_min": "60000", "narx_max": "200000"}, "P0505": {"tavsif": "Salt yurish tezligini boshqarish tizimi nosoz", "sabab": "salt yurish regulyatori iflos yoki nosoz, havo so'rilishi", "xavf": "o'rtacha", "tavsiya": "Drossel va regulyatorni tozalatib, tekshirtiring", "narx_min": "50000", "narx_max": "250000"}, "P0562": {"tavsif": "Bort tarmog'i kuchlanishi past", "sabab": "akkumulyator, generator, kontaktlar", "xavf": "o'rtacha", "tavsiya": "Akkumulyator va generatorni tekshirtiring", "narx_min": "30000", "narx_max": "800000"}};
+const XIZ = [{"kod": "diag", "nomi": "Kompyuter diagnostikasi + hisobot", "narx": 60000}, {"kod": "ev", "nomi": "Elektromobil / gibrid diagnostikasi", "narx": 100000}, {"kod": "razval", "nomi": "Kompyuterli razval-sxojdeniye", "narx": 80000}, {"kod": "balans", "nomi": "G'ildirak balansi (4 ta)", "narx": 40000}, {"kod": "shina", "nomi": "Shinomontaj (4 ta)", "narx": 30000}, {"kod": "moy", "nomi": "Moy almashtirish (ish haqi)", "narx": 30000}, {"kod": "osma", "nomi": "Osma (podveska) diagnostikasi", "narx": 40000}, {"kod": "kuzov", "nomi": "Kuzov geometriyasini tiklash (dan)", "narx": 1000000}, {"kod": "moyka", "nomi": "Avtomoyka (o'zi-o'ziga xizmat, o'rtacha)", "narx": 20000}];
+const OY = ['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'], HK = ['Yak','Du','Se','Chor','Pay','Ju','Sha'];
+const som = n => Number(n).toLocaleString('ru-RU').replace(/,/g,' ') + " so'm";
+const $ = id => document.getElementById(id);
+const XN = {past:'PAST', "o'rtacha":"O'RTACHA", yuqori:'YUQORI'}, XC = {past:'', "o'rtacha":'ortacha', yuqori:'yuqori'};
+let sel = {xiz:new Set(), sana:null, vaqt:null};
+
+async function api(url, body) {
+  if (DEMO) return demoApi(url, body);
+  const r = await fetch(url, {method: body ? 'POST' : 'GET', headers: {'Content-Type':'application/json','X-Init-Data': TG.initData}, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.xato || 'Xato'); return j;
+}
+function demoApi(url, body) {
+  const iso = d => d.toISOString().slice(0,10), t = new Date(), add = n => { const d = new Date(t); d.setDate(d.getDate()+n); return iso(d); };
+  if (url.startsWith('/api/men')) return {mijoz:{ism:'Sardor', model:'Chevrolet Cobalt', mashina:'60 A 123 BC', telefon:'+998 90 123 45 67'}, admin: P.get('admin')==='1',
+    navbatlar:[{sana:add(2), vaqt:'10:00', xizmat:'Kompyuterli razval-sxojdeniye'}],
+    eslatmalar:[{tur:'moy', sana:add(34), izoh:'moy almashtirish vaqti', yaratildi:add(-56)},{tur:'tashrif', sana:add(60), izoh:'osmani qayta tekshirish'}],
+    hisobotlar:[{yaratildi:add(-56)+' 14:20', kodlar:'P0301 P0171', usta:'Diagnostika ustasi'}]};
+  if (url.startsWith('/api/bandlik')) return ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'].map((v,i)=>({vaqt:v, band:[1,4,5].includes(i)}));
+  if (url.startsWith('/api/admin/navbatlar')) return [{sana:add(0),vaqt:'09:00',xizmat:'Kompyuter diagnostikasi + hisobot',ism:'Jahongir',telefon:'+998 91 222 33 44',mashina:'60 B 456 CA'},{sana:add(0),vaqt:'11:00',xizmat:'Razval, balans',ism:'Dilshod',telefon:'+998 93 555 66 77',mashina:'60 C 789 AB'},{sana:add(0),vaqt:'15:00',xizmat:'Moy almashtirish',ism:'Sardor',telefon:'+998 90 123 45 67',mashina:'60 A 123 BC'},{sana:add(1),vaqt:'10:00',xizmat:'Elektromobil diagnostikasi',ism:'Aziz',telefon:'+998 97 111 22 33',mashina:'60 D 321 BA'}];
+  return {ok:true, mijoz:'Sardor'};
+}
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2600); if (TG && TG.HapticFeedback) TG.HapticFeedback.notificationOccurred('success'); }
+function go(t) { document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.id === 't-' + t)); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); window.scrollTo(0,0); if (t==='admin') admin(); }
+const fdate = s => { const d = new Date(s); return d.getDate() + '-' + OY[d.getMonth()]; };
+const dleft = s => Math.ceil((new Date(s) - new Date(new Date().toISOString().slice(0,10))) / 864e5);
+
+async function yukla() {
+  const d = await api('/api/men'); const m = d.mijoz || {};
+  $('hello').textContent = 'Salom, ' + (m.ism || (TG && TG.initDataUnsafe.user && TG.initDataUnsafe.user.first_name) || 'mehmon') + '!';
+  $('carModel').textContent = m.model || 'Mashinani kiriting'; $('carPlate').textContent = m.mashina || '—';
+  $('fModel').value = m.model || ''; $('fPlate').value = m.mashina || ''; $('fTel').value = m.telefon || '';
+  const moy = (d.eslatmalar || []).find(e => e.tur === 'moy');
+  if (moy) { const k = dleft(moy.sana), p = Math.max(5, Math.min(100, 100 - k / 90 * 100)); $('moyKun').textContent = k + ' kun qoldi'; $('moyBar').style.width = p + '%'; $('moySana').textContent = 'Keyingi almashtirish: ' + fdate(moy.sana) + ' · eslatma Telegramga keladi'; }
+  $('yaqin').innerHTML = (d.navbatlar || []).length ? d.navbatlar.map(n => `<div class="li"><div class="ic" style="background:#FFF3D6">📅</div><div><b>${fdate(n.sana)}, ${n.vaqt}</b><div class="mut">${n.xizmat}</div></div></div>`).join('') : "Hozircha yo'q";
+  const TN = {moy:'🛢 Moy almashtirish', tashrif:'📅 Keyingi tashrif', razval:'🎯 Razval tekshiruvi', texxizmat:'🔧 Texnik xizmat'};
+  $('eslList').innerHTML = (d.eslatmalar || []).length ? d.eslatmalar.map(e => `<div class="li"><div><b>${TN[e.tur] || e.tur}</b><div class="mut">${fdate(e.sana)} · ${e.izoh || ''}</div></div></div>`).join('') : "Yo'q";
+  $('hisList').innerHTML = (d.hisobotlar || []).length ? d.hisobotlar.map(h => `<div class="li"><div><b>${h.kodlar}</b><div class="mut">${h.yaratildi} · ${h.usta || ''}</div></div></div>`).join('') : "Yo'q";
+  if (d.admin) $('navAdmin').style.display = 'flex';
+}
+function kodQ(k) { $('kodIn').value = k; tekshir(); }
+async function tekshir() {
+  const kk = $('kodIn').value.toUpperCase().replace(/,/g,' ').split(/\s+/).filter(Boolean); if (!kk.length) return;
+  let lo = 0, hi = 0;
+  $('natija').innerHTML = kk.map(k => { const r = BAZA[k]; if (!r) return `<div class="card res"><b>${k}</b><div class="kv">Bu kod hozircha bazada yo'q. Ustamiz tekshirib beradi.</div></div>`;
+    lo += +r.narx_min; hi += +r.narx_max;
+    return `<div class="card res ${XC[r.xavf]}"><div class="row" style="justify-content:space-between"><b style="font-size:16px">${k}</b><span class="badge ${XC[r.xavf]}">${XN[r.xavf]}</span></div>
+    <div class="kv" style="font-weight:600">${r.tavsif}</div><div class="kv"><b>Sabab:</b> ${r.sabab}</div><div class="kv"><b>Tavsiya:</b> ${r.tavsiya}</div>
+    <div class="price">≈ ${som(r.narx_min)} – ${som(r.narx_max)}</div></div>`; }).join('') +
+    (hi ? `<div class="total"><span>Taxminiy ta'mir</span><span>${som(lo)} – ${som(hi)}</span></div>` : '') +
+    `<button class="btn am" onclick="sel.xiz.add('diag');svRender();go('navbat')">Aniq diagnostikaga yozilish</button>`;
+}
+function svRender() {
+  $('svList').innerHTML = XIZ.map(x => `<div class="sv"><label><input type="checkbox" ${sel.xiz.has(x.kod)?'checked':''} onchange="tg('${x.kod}',this.checked)">${x.nomi}</label><b style="font-size:13px;white-space:nowrap">${som(x.narx)}</b></div>`).join('');
+  $('jami').textContent = som(XIZ.filter(x => sel.xiz.has(x.kod)).reduce((a, x) => a + x.narx, 0));
+}
+function tg(k, on) { on ? sel.xiz.add(k) : sel.xiz.delete(k); svRender(); }
+function kunlar() {
+  const t = new Date(); let h = '';
+  for (let i = 0; i < 10; i++) { const d = new Date(t); d.setDate(t.getDate() + i); const iso = d.toISOString().slice(0,10);
+    h += `<div class="day ${i===1?'on':''}" data-s="${iso}" onclick="kun('${iso}')"><span>${HK[d.getDay()]}</span><b>${d.getDate()}</b><span>${OY[d.getMonth()]}</span></div>`; if (i===1) sel.sana = iso; }
+  $('days').innerHTML = h; vaqtlar();
+}
+function kun(s) { sel.sana = s; sel.vaqt = null; document.querySelectorAll('.day').forEach(e => e.classList.toggle('on', e.dataset.s === s)); vaqtlar(); }
+async function vaqtlar() { const v = DEMO ? demoApi('/api/bandlik') : await fetch('/api/bandlik?sana=' + sel.sana).then(r => r.json());
+  if (DEMO && !sel.vaqt && P.get('tab')==='navbat') sel.vaqt = '14:00';
+  $('times').innerHTML = v.map(x => `<div class="tm ${x.band?'band':''} ${sel.vaqt===x.vaqt?'on':''}" ${x.band?'':`onclick="sel.vaqt='${x.vaqt}';vaqtlar()"`}>${x.vaqt}</div>`).join(''); }
+async function yozil() {
+  try { await api('/api/navbat', {xizmatlar:[...sel.xiz], sana:sel.sana, vaqt:sel.vaqt, model:$('fModel').value, mashina:$('fPlate').value, telefon:$('fTel').value});
+    toast('✅ Navbatga yozildingiz! Tasdiq Telegramga keldi.'); yukla(); go('bosh'); } catch (e) { toast('❗ ' + e.message); }
+}
+async function admin() {
+  const nn = await api('/api/admin/navbatlar'), bugun = new Date().toISOString().slice(0,10);
+  const b = nn.filter(n => n.sana === bugun).length; $('sBugun').textContent = b; $('sHafta').textContent = nn.length; $('sBand').textContent = Math.round(b / 9 * 100) + '%';
+  $('aNav').innerHTML = nn.length ? nn.map(n => `<div class="li"><div class="ic" style="background:${n.sana===bugun?'#FFF3D6':'#E8EEF8'}">${n.vaqt.slice(0,2)}</div><div><b>${n.sana===bugun?'Bugun':fdate(n.sana)}, ${n.vaqt} · ${n.mashina||''}</b><div class="mut">${n.xizmat}</div><div class="mut">${n.ism||''} ${n.telefon||''}</div></div></div>`).join('') : "Yo'q";
+}
+function seg(i) { document.querySelectorAll('.seg button').forEach((b, j) => b.classList.toggle('on', i === j)); [0,1,2].forEach(j => $('a'+j).style.display = i === j ? 'block' : 'none'); }
+async function aHisobot() { try { const r = await api('/api/admin/hisobot', {qidiruv:$('hQ').value, kodlar:$('hK').value}); toast('✅ Hisobot yuborildi: ' + (r.mijoz||'')); } catch (e) { toast('❗ ' + e.message); } }
+async function aEslatma() { try { const r = await api('/api/admin/eslatma', {qidiruv:$('eQ').value, tur:$('eT').value, sana:$('eS').value, izoh:$('eI').value}); toast('✅ Belgilandi va yuborildi: ' + (r.mijoz||'')); } catch (e) { toast('❗ ' + e.message); } }
+
+svRender(); kunlar(); yukla().then(() => {
+  if (P.get('tab')) go(P.get('tab'));
+  if (P.get('kod')) kodQ(P.get('kod'));
+  if (P.get('tab')==='navbat') { sel.xiz = new Set(['diag','razval','balans']); svRender(); }
+  if (P.get('seg')) { seg(+P.get('seg')); if (P.get('seg')==='2') { $('eQ').value='+998 90 123 45 67'; $('eS').value=new Date(Date.now()+90*864e5).toISOString().slice(0,10); $('eI').value='5W-30, 7 500 km da'; } }
+});
+</script></body></html>

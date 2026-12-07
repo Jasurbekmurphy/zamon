@@ -1,11 +1,14 @@
-# Zamon Avtoservis — diagnostika Telegram-boti (namoyish versiyasi)
-# Ishga tushirish: pip install pyTelegramBotAPI  ->  python bot.py
+# Zamon Avtoservis — Telegram-bot (mijoz + usta/admin)
+# Kompyuterda sinash: python bot.py  (serverda app.py ishlatiladi)
 import csv, os, re, datetime
 import telebot
 from telebot import types
+import db
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN = os.environ.get("BOT_TOKEN") or open(os.path.join(HERE, "token.txt"), encoding="utf-8").read().strip()
+WEBAPP_URL = os.environ.get("WEBAPP_URL", "")          # masalan: https://zamon.uz/app
+ADMINS = {int(x) for x in os.environ.get("ADMIN_IDS", "").replace(" ", "").split(",") if x}
 bot = telebot.TeleBot(TOKEN, threaded=False)
 
 def load_base():
@@ -14,6 +17,7 @@ def load_base():
 
 BASE = load_base()
 BELGI = {"past": "🟢 PAST", "o'rtacha": "🟡 O'RTACHA", "yuqori": "🔴 YUQORI"}
+KOD_RE = r"\b[PBCU][0-9A-F]{4}\b"
 
 def som(x):
     return f"{int(x):,}".replace(",", " ")
@@ -28,43 +32,131 @@ def hisobot(kod):
             f"Tavsiya: {r['tavsiya']}\n"
             f"Taxminiy narx: {som(r['narx_min'])}–{som(r['narx_max'])} so'm")
 
+def jami_narx(kodlar):
+    rr = [BASE[k] for k in kodlar if k in BASE]
+    if not rr:
+        return ""
+    lo = sum(int(r["narx_min"]) for r in rr); hi = sum(int(r["narx_max"]) for r in rr)
+    return f"\n💰 Jami taxminiy ta'mir: {som(lo)}–{som(hi)} so'm"
+
+def ilova_tugmasi():
+    m = types.InlineKeyboardMarkup()
+    if WEBAPP_URL:
+        m.add(types.InlineKeyboardButton("📱 Ilovani ochish", web_app=types.WebAppInfo(WEBAPP_URL)))
+    return m
+
 def menyu():
     m = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    m.add("📅 Navbatga yozilish", "ℹ️ Yordam")
+    m.add(types.KeyboardButton("📞 Raqamni yuborish", request_contact=True), "ℹ️ Yordam")
     return m
+
+def admin(msg):
+    return msg.from_user.id in ADMINS
 
 @bot.message_handler(commands=["start"])
 def start(msg):
+    db.mijoz_saqla(msg.chat.id, ism=msg.from_user.first_name)
     bot.send_message(msg.chat.id,
-        "Assalomu alaykum! «Zamon Avtoservis» diagnostika botiga xush kelibsiz.\n\n"
-        "Skaner ko'rsatgan nosozlik kodini yuboring, masalan: P0301\n"
-        "Bir nechta kodni bo'sh joy bilan yuborish mumkin: P0301 P0171", reply_markup=menyu())
+        "Assalomu alaykum! «Zamon Avtoservis» botiga xush kelibsiz.\n\n"
+        "🔎 Skaner ko'rsatgan kodni yuboring (masalan: P0301) — nima buzilgani, xavfi va narxini aytamiz.\n"
+        "📱 Ilovada: navbatga yozilish, narx kalkulyatori, eslatmalar va diagnostika tarixi.\n"
+        "📞 Raqamingizni yuboring — usta hisobotni sizga to'g'ridan-to'g'ri yuboradi.", reply_markup=menyu())
+    if WEBAPP_URL:
+        bot.send_message(msg.chat.id, "Ilovani ochish uchun tugmani bosing:", reply_markup=ilova_tugmasi())
+
+@bot.message_handler(commands=["id"])
+def myid(msg):
+    bot.send_message(msg.chat.id, f"Sizning Telegram ID: {msg.from_user.id}")
 
 @bot.message_handler(func=lambda m: m.text == "ℹ️ Yordam")
 def yordam(msg):
-    bot.send_message(msg.chat.id, f"Bazada {len(BASE)} ta kod bor. Kodni yuboring: P0420\n"
-                     "Manzil: Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy.")
-
-@bot.message_handler(func=lambda m: m.text == "📅 Navbatga yozilish")
-def navbat(msg):
-    m = types.ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=True)
-    m.add(types.KeyboardButton("📞 Telefon raqamni yuborish", request_contact=True))
-    bot.send_message(msg.chat.id, "Telefon raqamingizni yuboring, usta siz bilan bog'lanadi.", reply_markup=m)
+    t = (f"Bazada {len(BASE)} ta kod bor. Kodni yuboring: P0420\n"
+         "Manzil: Paxtaobod tumani, Shovruq MFY, Chamanzor ko'chasi, 70-uy.")
+    if admin(msg):
+        t += ("\n\n👨‍🔧 Usta buyruqlari:\n"
+              "/hisobot <telefon yoki mashina raqami> P0301 P0171 — mijozga hisobot\n"
+              "/keyingi <telefon> <2027-03-15> [izoh] — keyingi tashrif\n"
+              "/moy <telefon> [kun, standart 90] — moy eslatmasi\n"
+              "/bugun — bugungi navbatlar")
+    bot.send_message(msg.chat.id, t, reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
 
 @bot.message_handler(content_types=["contact"])
 def kontakt(msg):
-    with open(os.path.join(HERE, "navbat.csv"), "a", encoding="utf-8") as f:
-        f.write(f"{datetime.datetime.now():%Y-%m-%d %H:%M};{msg.contact.first_name};{msg.contact.phone_number}\n")
-    bot.send_message(msg.chat.id, "✅ Navbatga yozildingiz. Usta tez orada qo'ng'iroq qiladi.", reply_markup=menyu())
+    db.mijoz_saqla(msg.chat.id, ism=msg.contact.first_name, telefon=msg.contact.phone_number)
+    bot.send_message(msg.chat.id, "✅ Raqamingiz saqlandi. Endi usta hisobot va eslatmalarni sizga yubora oladi.", reply_markup=menyu())
 
+# ---------- usta / admin ----------
+def _mijoz_yoki_xato(msg, q):
+    m = db.mijoz_top(q)
+    if not m:
+        bot.send_message(msg.chat.id, f"❗ «{q}» bo'yicha mijoz topilmadi. Mijoz botga /start bosib, raqamini yuborgan bo'lishi kerak.")
+    return m
+
+@bot.message_handler(commands=["hisobot"], func=admin)
+def admin_hisobot(msg):
+    p = msg.text.split(maxsplit=1)
+    if len(p) < 2:
+        return bot.send_message(msg.chat.id, "Namuna: /hisobot 901234567 P0301 P0171")
+    kodlar = re.findall(KOD_RE, p[1].upper())
+    q = re.sub(KOD_RE, "", p[1].upper()).strip()
+    m = _mijoz_yoki_xato(msg, q)
+    if not m or not kodlar:
+        return
+    matn = "📋 «Zamon Avtoservis» diagnostika hisoboti\n" + f"Sana: {db.now()}\n\n" + "\n\n".join(hisobot(k) for k in kodlar) + jami_narx(kodlar)
+    bot.send_message(m["chat_id"], matn, reply_markup=ilova_tugmasi())
+    db.hisobot_qosh(m["chat_id"], m.get("mashina") or "", " ".join(kodlar), msg.from_user.first_name)
+    bot.send_message(msg.chat.id, f"✅ Hisobot {m.get('ism') or ''} ga yuborildi.")
+
+@bot.message_handler(commands=["keyingi"], func=admin)
+def admin_keyingi(msg):
+    p = msg.text.split(maxsplit=3)
+    if len(p) < 3:
+        return bot.send_message(msg.chat.id, "Namuna: /keyingi 901234567 2027-03-15 razvalni qayta tekshirish")
+    m = _mijoz_yoki_xato(msg, p[1])
+    if not m:
+        return
+    izoh = p[3] if len(p) > 3 else "keyingi tashrif"
+    db.eslatma_qosh(m["chat_id"], "tashrif", p[2], izoh)
+    bot.send_message(m["chat_id"], f"📅 Usta keyingi tashrifingizni belgiladi: {p[2]} — {izoh}. Bir kun oldin eslatamiz.")
+    bot.send_message(msg.chat.id, "✅ Belgilandi.")
+
+@bot.message_handler(commands=["moy"], func=admin)
+def admin_moy(msg):
+    p = msg.text.split()
+    if len(p) < 2:
+        return bot.send_message(msg.chat.id, "Namuna: /moy 901234567 90")
+    m = _mijoz_yoki_xato(msg, p[1])
+    if not m:
+        return
+    kun = int(p[2]) if len(p) > 2 and p[2].isdigit() else 90
+    sana = (datetime.date.today() + datetime.timedelta(days=kun)).isoformat()
+    db.eslatma_qosh(m["chat_id"], "moy", sana, "moy almashtirish vaqti")
+    bot.send_message(m["chat_id"], f"🛢 Moy almashtirildi. Keyingi almashtirish: {sana}. O'sha kuni eslatamiz.")
+    bot.send_message(msg.chat.id, f"✅ Moy eslatmasi: {sana}")
+
+@bot.message_handler(commands=["bugun"], func=admin)
+def admin_bugun(msg):
+    bugun = datetime.date.today().isoformat()
+    nn = [n for n in db.navbatlar(sana_dan=bugun) if n["sana"] == bugun]
+    if not nn:
+        return bot.send_message(msg.chat.id, "Bugun navbat yo'q.")
+    bot.send_message(msg.chat.id, "📅 Bugungi navbatlar:\n" + "\n".join(f"{n['vaqt']} — {n['xizmat']} — {n.get('ism') or ''} {n.get('telefon') or ''}" for n in nn))
+
+# ---------- mijoz kodi ----------
 @bot.message_handler(func=lambda m: True)
 def kodlar(msg):
-    kodlar = re.findall(r"\b[PBCU][0-9A-F]{4}\b", (msg.text or "").upper())
-    if not kodlar:
-        bot.send_message(msg.chat.id, "Kodni P0301 ko'rinishida yuboring.", reply_markup=menyu())
-        return
-    for k in kodlar:
-        bot.send_message(msg.chat.id, hisobot(k), reply_markup=menyu())
+    kk = re.findall(KOD_RE, (msg.text or "").upper())
+    if not kk:
+        return bot.send_message(msg.chat.id, "Kodni P0301 ko'rinishida yuboring yoki ilovani oching.", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+    bot.send_message(msg.chat.id, "\n\n".join(hisobot(k) for k in kk) + jami_narx(kk) +
+                     "\n\nAniq tashxis uchun diagnostikaga yoziling (ilovada «Navbat»).", reply_markup=ilova_tugmasi() if WEBAPP_URL else menyu())
+
+def admin_xabar(matn):
+    for a in ADMINS:
+        try:
+            bot.send_message(a, matn)
+        except Exception:
+            pass
 
 if __name__ == "__main__":
     bot.remove_webhook()
