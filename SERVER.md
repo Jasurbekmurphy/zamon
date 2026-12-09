@@ -3,6 +3,8 @@
 Telegram Mini App faqat **HTTPS** manzilda ochiladi. Domen bo'lmasa, `deploy.sh` bepul manzil beradi: `zamon.<IP-chiziqcha bilan>.sslip.io` (masalan `zamon.13-140-188-11.sslip.io`).
 Skript boshqa loyihalarga tegmaydi: bo'sh ichki portni o'zi topadi (8710 dan), nginx'ga faqat o'z manzili uchun alohida sozlama qo'shadi.
 
+> ⚠️ Serverda boshqa loyihalar ham bor. nginx sozlamasini qo'lda o'zgartirsangiz, **har doim** avval `sudo nginx -t`, keyin `sudo systemctl reload nginx`. Bitta saytdagi xato hamma saytni to'xtatadi. Batafsil: `CLAUDE.md`.
+
 **Eng oson yo'l:**
 ```
 curl -O https://raw.githubusercontent.com/Jasurbekmurphy/zamon/main/deploy.sh
